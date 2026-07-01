@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161C1A" media="(prefers-color-scheme: dark)">
+<title>Assessment Psychological Assessment Drill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Mono:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   DESIGN TOKENS
+   ===================================================================== */
+:root{
+  --paper:        #F7F5F0;
+  --paper-raised: #FBFAF6;
+  --ink:          #1C2521;
+  --ink-soft:     #4A5550;
+  --line:         #D8D2C4;
+  --line-soft:    #E8E3D6;
+  --green:        #2D5F4C;
+  --green-deep:   #1F4438;
+  --green-tint:   #E3EBE6;
+  --ochre:        #B8814A;
+  --ochre-tint:   #F3E7D6;
+  --brick:        #9B3B3B;
+  --brick-tint:   #F1E0DE;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body:    'Source Sans 3', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:    'Space Mono', 'SF Mono', Consolas, monospace;
+  --radius:       3px;
+  --radius-lg:    6px;
+  --safe-left:    env(safe-area-inset-left, 0px);
+  --safe-right:   env(safe-area-inset-right, 0px);
+  --safe-bottom:  env(safe-area-inset-bottom, 0px);
+}
+
+/* ── Reset & base ── */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(45,95,76,0.025) 0%, transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(184,129,74,0.025) 0%, transparent 45%);
+  z-index: 0;
+}
+a { color: var(--green); }
+button {
+  font-family: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+button, .option { -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--ochre-tint); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+/* ── Reliability strip ── */
+.reliability-strip {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 5px;
+  background: var(--line-soft);
+  overflow: hidden;
+}
+.reliability-strip__fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--ochre), var(--green));
+  transition: width 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ── Layout shell ── */
+.shell {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px calc(80px + var(--safe-bottom));
+}
+
+/* ── Masthead ── */
+header.masthead {
+  padding: 28px 0 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.masthead__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.masthead__eyebrow::before {
+  content: "";
+  width: 6px; height: 6px;
+  background: var(--ochre);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.masthead__title {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-size: clamp(22px, 6vw, 38px);
+  line-height: 1.1;
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.masthead__sub {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0;
+  max-width: 56ch;
+  overflow-wrap: break-word;
+}
+
+/* ── Score strip ── */
+.score-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.score-cell {
+  background: var(--paper-raised);
+  padding: 12px 8px;
+  text-align: center;
+}
+.score-cell__value {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--green-deep);
+  line-height: 1;
+}
+.score-cell__label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  margin-top: 5px;
+}
+
+/* ── Controls ── */
+.controls { margin-bottom: 20px; }
+
+/* Chip rail: scrollable on mobile, wrapping on larger screens */
+.controls__chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+.controls__chips::-webkit-scrollbar { display: none; }
+
+.chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.chip:hover { border-color: var(--green); color: var(--green-deep); }
+.chip:active { opacity: 0.75; }
+.chip.is-active {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--paper);
+}
+
+/* Action buttons row */
+.btn-row { display: flex; gap: 8px; }
+.btn-row .btn { flex: 1; }
+
+/* ── Buttons ── */
+.btn {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 16px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+  -webkit-appearance: none;
+}
+.btn:hover { opacity: 0.85; }
+.btn:active { transform: translateY(1px); opacity: 0.8; }
+.btn--ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+.btn--ghost:hover { border-color: var(--ink); color: var(--ink); opacity: 1; }
+.btn--accent {
+  background: var(--ochre);
+  border-color: var(--ochre);
+  color: var(--ink);
+}
+.btn--sm {
+  font-size: 12.5px;
+  padding: 7px 13px;
+  min-height: 36px;
+}
+
+/* ── Inline confirm bar (replaces window.confirm) ── */
+.confirm-bar {
+  display: none;
+  background: var(--ochre-tint);
+  border: 1px solid var(--ochre);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 13.5px;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.confirm-bar.is-visible { display: flex; }
+.confirm-bar__text {
+  flex: 1;
+  min-width: 160px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.confirm-bar__actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+/* ── Question card ── */
+.item-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px 20px 20px;
+  margin-bottom: 16px;
+  position: relative;
+  scroll-margin-top: 24px;
+}
+.item-card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.item-number {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+.item-number strong { color: var(--ink); }
+.domain-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 4px 9px;
+  border-radius: 3px;
+  background: var(--green-tint);
+  color: var(--green-deep);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.item-stem {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-size: clamp(15.5px, 2.5vw, 19px);
+  line-height: 1.44;
+  color: var(--ink);
+  margin: 0 0 18px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* ── Options ── */
+.options-list { display: flex; flex-direction: column; gap: 8px; }
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.46;
+  color: var(--ink);
+  transition: border-color 0.12s ease, background 0.12s ease;
+  -webkit-text-size-adjust: 100%;
+}
+/* Only apply hover on actual hover-capable devices */
+@media (hover: hover) {
+  .option:hover:not(:disabled) {
+    border-color: var(--green);
+    background: var(--green-tint);
+  }
+}
+.option:active:not(:disabled) {
+  border-color: var(--green);
+  background: var(--green-tint);
+  opacity: 0.9;
+}
+.option:disabled { cursor: default; }
+.option__letter {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+  width: 26px; height: 26px;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.option.is-correct { border-color: var(--green); background: var(--green-tint); }
+.option.is-correct .option__letter { background: var(--green); border-color: var(--green); color: var(--paper); }
+.option.is-incorrect { border-color: var(--brick); background: var(--brick-tint); }
+.option.is-incorrect .option__letter { background: var(--brick); border-color: var(--brick); color: var(--paper); }
+.option.is-revealed-correct-unselected { border-color: var(--green); border-style: dashed; }
+
+/* ── Rationale ── */
+.rationale {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+  display: none;
+}
+.rationale.is-visible { display: block; }
+.rationale__block { margin-bottom: 12px; font-size: 13.5px; line-height: 1.56; }
+.rationale__block:last-child { margin-bottom: 0; }
+.rationale__label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: 4px;
+}
+.rationale__label--correct { color: var(--green-deep); }
+.rationale__label--trap { color: var(--brick); }
+.rationale__text { color: var(--ink-soft); margin: 0; overflow-wrap: break-word; }
+
+/* ── Item footer ── */
+.item-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+.feedback-flag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 6px 11px;
+  border-radius: 3px;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+}
+.feedback-flag.is-visible { display: inline-flex; }
+.feedback-flag--correct { background: var(--green-tint); color: var(--green-deep); }
+.feedback-flag--incorrect { background: var(--brick-tint); color: var(--brick); }
+.item-footer .btn { min-width: 130px; }
+
+/* ── End state ── */
+.end-state {
+  text-align: center;
+  padding: 44px 20px;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.end-state__title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 4vw, 26px);
+  font-weight: 600;
+  margin: 0 0 10px;
+  overflow-wrap: break-word;
+}
+.end-state__sub { color: var(--ink-soft); font-size: 14px; margin: 0 0 16px; overflow-wrap: break-word; }
+.end-state__buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.end-state__buttons .btn { min-width: 160px; }
+
+/* ── Tablet (641px+) ── */
+@media (min-width: 641px) {
+  .shell { padding: 0 28px calc(80px + var(--safe-bottom)); }
+  header.masthead { padding: 36px 0 22px; margin-bottom: 24px; }
+  .item-card { padding: 26px 24px 22px; }
+  .option { font-size: 14.5px; }
+  .controls {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .controls__chips {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    flex: 1;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .btn-row { flex: 0 0 auto; margin-left: auto; }
+  .btn-row .btn { flex: none; }
+}
+
+/* ── Mobile only (≤480px) ── */
+@media (max-width: 480px) {
+  .shell { padding: 0 14px calc(72px + var(--safe-bottom)); }
+  .score-strip { grid-template-columns: repeat(2, 1fr); }
+  .score-cell__value { font-size: 18px; }
+  .score-cell { padding: 11px 8px; }
+  .item-card { padding: 16px 14px 14px; }
+  .option { font-size: 13.5px; padding: 11px 12px; }
+  .option__letter { width: 24px; height: 24px; font-size: 11px; }
+  .rationale__block { font-size: 13px; }
+  .btn { font-size: 13.5px; }
+  .masthead__sub { font-size: 13px; }
+  .item-footer { flex-direction: column; align-items: stretch; }
+  .item-footer .feedback-flag { justify-content: center; }
+  .item-footer .btn { width: 100%; }
+  .end-state { padding: 32px 14px; }
+  .end-state__buttons .btn { width: 100%; min-width: unset; }
+}
+
+/* ── Very small (≤320px) ── */
+@media (max-width: 320px) {
+  .shell { padding: 0 10px calc(64px + var(--safe-bottom)); }
+  .masthead__title { font-size: 20px; }
+  .score-cell__value { font-size: 16px; }
+  .chip { font-size: 11px; padding: 7px 11px; }
+}
+
+/* ── Dark mode ── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:        #161C1A;
+    --paper-raised: #1D2421;
+    --ink:          #E8E4DC;
+    --ink-soft:     #8B9490;
+    --line:         #2E3830;
+    --line-soft:    #252E2A;
+    --green:        #4A8A6A;
+    --green-deep:   #7FBD9B;
+    --green-tint:   #1A2D24;
+    --ochre:        #C8915A;
+    --ochre-tint:   #2C2016;
+    --brick:        #C05050;
+    --brick-tint:   #2C1818;
+  }
+  body::before {
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(74,138,106,0.06) 0%, transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(200,145,90,0.04) 0%, transparent 45%);
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="reliability-strip"><div class="reliability-strip__fill" id="reliabilityFill"></div></div>
+
+<div class="shell">
+
+  <header class="masthead">
+    <p class="masthead__eyebrow">Practice Battery</p>
+    <h1 class="masthead__title">Psychological Assessment Drill</h1>
+    <p class="masthead__sub">Scenario-based practice across psychometric theory, instruments, ethics, test construction, and case application. Questions and answer order randomize on every draw.</p>
+  </header>
+
+  <div class="score-strip" id="scoreStrip">
+    <div class="score-cell">
+      <div class="score-cell__value" id="statAnswered">0</div>
+      <div class="score-cell__label">Answered</div>
+    </div>
+    <div class="score-cell">
+      <div class="score-cell__value" id="statCorrect">0</div>
+      <div class="score-cell__label">Correct</div>
+    </div>
+    <div class="score-cell">
+      <div class="score-cell__value" id="statAccuracy">—</div>
+      <div class="score-cell__label">Accuracy</div>
+    </div>
+    <div class="score-cell">
+      <div class="score-cell__value" id="statStreak">0</div>
+      <div class="score-cell__label">Streak</div>
+    </div>
+  </div>
+
+  <div class="controls" id="domainControls">
+    <div class="controls__chips" id="chipRail"><!-- chips injected by JS --></div>
+    <div class="btn-row">
+      <button class="btn btn--accent" id="randomBtn" type="button">Random question</button>
+      <button class="btn btn--ghost" id="resetBtn" type="button">Reset quiz</button>
+    </div>
+  </div>
+  <div class="confirm-bar" id="confirmBar">
+    <span class="confirm-bar__text">Reset session? All progress will be cleared.</span>
+    <div class="confirm-bar__actions">
+      <button class="btn btn--ghost btn--sm" id="confirmNo" type="button">Cancel</button>
+      <button class="btn btn--sm" id="confirmYes" type="button">Reset</button>
+    </div>
+  </div>
+
+  <main id="quizArea"></main>
+
+</div>
+
+<script>// =====================================================================
+// PSYCHOLOGICAL ASSESSMENT PRACTICE — QUESTION BANK
+// Five domains mirroring EPPP-style assessment content blueprints:
+//   theory      — psychometric theory: reliability, validity, norms
+//   instruments — specific tests: Wechsler, MMPI, Rorschach, neuropsych
+//   ethics      — testing ethics, legal/regulatory, multicultural issues
+//   construction — item analysis, test development, IRT vs CTT
+//   case        — vignette-based application/diagnostic reasoning
+//
+// Each question: { id, domain, stem, options[4], correct(index), why{} }
+// `why` holds a short rationale for the correct answer AND for why the
+// single most-tempting distractor is wrong — that contrast is what
+// actually builds exam pattern-recognition, not just "correct/incorrect."
+//
+// TEMPLATED questions carry a `vars()` function that returns a fresh
+// randomized value set on every draw, and `stem`/`options`/`correct`
+// become functions of those vars — so the same underlying concept can
+// surface with different numbers or instrument names each session.
+// =====================================================================
+
+const DOMAINS = {
+  theory: { label: "Psychometric Theory", short: "Theory" },
+  instruments: { label: "Instruments", short: "Instruments" },
+  ethics: { label: "Ethics & Legal", short: "Ethics" },
+  construction: { label: "Test Construction", short: "Construction" },
+  case: { label: "Case Application", short: "Case" },
+};
+
+// ---------------------------------------------------------------------
+// Helpers for templated (randomized-value) questions
+// ---------------------------------------------------------------------
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+
+// ---------------------------------------------------------------------
+// STATIC QUESTION POOL
+// ---------------------------------------------------------------------
+const STATIC_QUESTIONS = [
+
+  // ============================= THEORY =============================
+  {
+    id: "th-01", domain: "theory",
+    stem: "A test developer administers the same anxiety inventory to the same group twice, three weeks apart, and correlates the two sets of scores. Which type of reliability is being estimated?",
+    options: ["Test-retest reliability", "Internal consistency (Cronbach's alpha)", "Inter-rater reliability", "Split-half reliability"],
+    correct: 0,
+    why: {
+      correct: "Test-retest reliability is defined precisely as correlating scores from the same instrument given to the same sample at two time points, estimating stability over time.",
+      distractor: "Split-half reliability is the close trap here — it also produces a correlation coefficient, but it's computed from a single administration divided into two halves, not two separate administrations.",
+    },
+  },
+  {
+    id: "th-02", domain: "theory",
+    stem: "A new depression screener correlates strongly with the well-established Beck Depression Inventory, administered at the same sitting. This is evidence of which type of validity?",
+    options: ["Concurrent validity", "Predictive validity", "Content validity", "Discriminant validity"],
+    correct: 0,
+    why: {
+      correct: "Concurrent validity is established when a new measure correlates with an existing, accepted criterion measured at the same time — that's exactly this design.",
+      distractor: "Predictive validity is the common confusion: it also involves correlating against a criterion, but the criterion is measured at a future time point, not concurrently.",
+    },
+  },
+  {
+    id: "th-03", domain: "theory",
+    stem: "Which statement about the Standard Error of Measurement (SEM) is correct?",
+    options: [
+      "A smaller SEM indicates a more reliable test and a narrower confidence interval around an obtained score",
+      "SEM is calculated independently of a test's reliability coefficient",
+      "SEM increases as a test's reliability increases",
+      "SEM is only meaningful for criterion-referenced tests, not norm-referenced tests",
+    ],
+    correct: 0,
+    why: {
+      correct: "SEM is mathematically derived from reliability (SEM = SD√(1−r)); as reliability goes up, SEM goes down, producing a tighter confidence band around any obtained score.",
+      distractor: "The 'increases with reliability' option inverts the actual relationship — a frequent exam trap, since people sometimes assume 'more' always pairs with 'more.'",
+    },
+  },
+  {
+    id: "th-04", domain: "theory",
+    stem: "A clinician selects a test with a sensitivity of .95 and specificity of .60 for a screening purpose. What is the practical consequence of the low specificity?",
+    options: [
+      "A relatively high rate of false positives — many people without the condition will screen positive",
+      "A relatively high rate of false negatives — many people with the condition will be missed",
+      "The test's internal consistency is necessarily poor",
+      "The test cannot be used as a screener at all",
+    ],
+    correct: 0,
+    why: {
+      correct: "Specificity is the true-negative rate; low specificity means many true negatives are misclassified as positive — i.e., false positives.",
+      distractor: "False negatives are governed by sensitivity, not specificity — mixing these two up is one of the most common errors on assessment items, so the exam leans on it deliberately.",
+    },
+  },
+  {
+    id: "th-05", domain: "theory",
+    stem: "A test's manual reports excellent content validity evidence but the test is later found to correlate poorly with real-world job performance ratings it was designed to predict. This scenario illustrates that:",
+    options: [
+      "Content validity does not guarantee criterion-related validity",
+      "The reliability of the test must be below acceptable thresholds",
+      "Content validity and construct validity are the same property",
+      "The test's norming sample was too large",
+    ],
+    correct: 0,
+    why: {
+      correct: "Content and criterion-related validity are distinct lines of evidence; a test can look comprehensive and representative of the domain (content) and still fail to predict an external outcome (criterion).",
+      distractor: "Poor predictive correlation doesn't directly imply low reliability — a test can be highly reliable yet simply not measure the construct that predicts the criterion.",
+    },
+  },
+  {
+    id: "th-06", domain: "theory",
+    stem: "Which of the following best describes a 'floor effect' in psychological testing?",
+    options: [
+      "Many examinees score at or near the lowest possible score, limiting the test's ability to discriminate among low-functioning individuals",
+      "Scores cluster near the population mean, reducing variance",
+      "The test has too few items at the upper range of difficulty",
+      "Raw scores cannot be converted to standard scores below a certain age",
+    ],
+    correct: 0,
+    why: {
+      correct: "A floor effect occurs when the test isn't sensitive enough at the low end, so many low-functioning examinees pile up at the minimum score and can't be differentiated further.",
+      distractor: "Insufficient items at the upper range describes a ceiling effect, the mirror-image concept, not a floor effect — these two terms are frequently swapped on exams.",
+    },
+  },
+  {
+    id: "th-07", domain: "theory",
+    stem: "A criterion-referenced test differs from a norm-referenced test primarily in that:",
+    options: [
+      "Performance is interpreted against a fixed standard of mastery rather than relative to a comparison group",
+      "It cannot produce standard scores or percentiles",
+      "It is always less reliable than norm-referenced measures",
+      "It is only used in educational, never clinical, settings",
+    ],
+    correct: 0,
+    why: {
+      correct: "Criterion-referenced interpretation compares a score to a predetermined performance standard (e.g., 'mastery' cutoffs), whereas norm-referenced interpretation compares the score to a representative sample.",
+      distractor: "Criterion-referenced tests can still produce derived scores in some forms — the defining difference is the interpretive framework, not the scaling method.",
+    },
+  },
+  {
+    id: "th-08", domain: "theory",
+    stem: "An examiner notes that a client's Full Scale IQ of 88 falls at the 21st percentile with a 95% confidence interval of 83–93. What does this confidence interval most directly communicate?",
+    options: [
+      "The range within which the client's true score is likely to fall, accounting for measurement error",
+      "The range of scores the client would obtain if retested 100 times under identical conditions with perfect reliability",
+      "The percentage of the population who would score in this range",
+      "The test's predictive validity coefficient",
+    ],
+    correct: 0,
+    why: {
+      correct: "A confidence interval built from the SEM expresses the band within which the true score plausibly lies, given that no obtained score is perfectly free of measurement error.",
+      distractor: "It does not describe repeated retesting under 'perfect reliability,' since the entire reason the interval exists is that reliability is imperfect — the band reflects error, not a hypothetical error-free repetition.",
+    },
+  },
+  {
+    id: "th-09", domain: "theory",
+    stem: "Two raters independently score the same set of projective protocols and their ratings correlate at .55. What is the most appropriate next step?",
+    options: [
+      "Treat the scores with caution and consider additional rater training, since .55 reflects only moderate inter-rater reliability",
+      "Conclude the test has poor construct validity",
+      "Conclude the test's norms are outdated",
+      "Average the two ratings and proceed without further consideration, since any positive correlation is acceptable",
+    ],
+    correct: 0,
+    why: {
+      correct: "Inter-rater reliability of .55 is below the conventional threshold typically expected for clinical decision-making (often .70-.80+ depending on use), signaling scoring inconsistency that warrants additional training or protocol review before scores are trusted.",
+      distractor: "Construct validity is a separate property from inter-rater agreement — a construct can be valid in principle while scoring procedures are simply applied inconsistently between raters.",
+    },
+  },
+  {
+    id: "th-10", domain: "theory",
+    stem: "Which best characterizes the relationship between reliability and validity?",
+    options: [
+      "Reliability is necessary but not sufficient for validity — a test can be reliable without being valid, but cannot be valid without being reliable",
+      "Validity is necessary but not sufficient for reliability",
+      "The two are interchangeable statistical properties",
+      "A test must be valid before reliability can be assessed",
+    ],
+    correct: 0,
+    why: {
+      correct: "This is the textbook relationship: reliability places a ceiling on validity, since an instrument that produces inconsistent scores cannot consistently measure the intended construct, but consistency alone doesn't guarantee it's measuring the right thing.",
+      distractor: "Reversing the necessity direction is a classic trap — validity does not constrain reliability the same way; an unreliable test could coincidentally appear linked to a criterion, but a perfectly consistent test can still be consistently wrong.",
+    },
+  },
+
+  // =========================== INSTRUMENTS ===========================
+  {
+    id: "in-01", domain: "instruments",
+    stem: "On the MMPI-2-RF, an elevated F-r (Infrequent Responses) scale most directly suggests:",
+    options: [
+      "The respondent endorsed an unusually high number of rare or unusual symptoms relative to the normative sample",
+      "The respondent was inconsistent in their pattern of responding across similar items",
+      "The respondent under-reported symptoms in a socially desirable direction",
+      "The respondent's reading level was too low to complete the inventory validly",
+    ],
+    correct: 0,
+    why: {
+      correct: "F-r is an infrequency scale; it flags rare symptom endorsement relative to the general population, often associated with over-reporting or genuinely severe psychopathology.",
+      distractor: "Inconsistent responding is what the VRIN-r scale captures, not F-r — these validity scales are frequently confused because both can signal an 'invalid-looking' profile for different underlying reasons.",
+    },
+  },
+  {
+    id: "in-02", domain: "instruments",
+    stem: "Which Wechsler Adult Intelligence Scale (WAIS-IV/5) index is most directly assessed by subtests like Block Design and Matrix Reasoning?",
+    options: ["Perceptual Reasoning / Visual Spatial", "Verbal Comprehension", "Working Memory", "Processing Speed"],
+    correct: 0,
+    why: {
+      correct: "Block Design and Matrix Reasoning are core nonverbal, visual-spatial reasoning tasks loading on the Perceptual Reasoning Index (WAIS-IV) / Visual Spatial and Fluid Reasoning indices (WAIS-5).",
+      distractor: "Processing Speed is the tempting wrong pick since Block Design is timed, but the index it loads on is defined by the reasoning demand, not the presence of a time bonus — Coding and Symbol Search, not Block Design, define Processing Speed.",
+    },
+  },
+  {
+    id: "in-03", domain: "instruments",
+    stem: "A clinician is choosing between the Rorschach and the MMPI-2 for a particular referral question. Which statement accurately distinguishes these instruments?",
+    options: [
+      "The Rorschach is a performance-based (projective) measure relying on ambiguous stimuli, while the MMPI-2 is a self-report inventory with fixed-response items",
+      "Both instruments are scored using identical normative comparison procedures",
+      "The MMPI-2 requires more extensive specialized training to administer than the Rorschach",
+      "The Rorschach has stronger psychometric support for diagnostic specificity than the MMPI-2 in nearly all referral contexts",
+    ],
+    correct: 0,
+    why: {
+      correct: "This is the core methodological distinction tested repeatedly: performance-based/projective methods present unstructured or ambiguous stimuli and infer personality from the response process, while objective self-report inventories use fixed items with standardized scoring.",
+      distractor: "Claiming the Rorschach has broadly stronger psychometric support is inaccurate and reverses the more commonly cited critique in the literature, where objective inventories like the MMPI-2 generally have more extensive validity evidence across contexts.",
+    },
+  },
+  {
+    id: "in-04", domain: "instruments",
+    stem: "In neuropsychological assessment, a battery approach (e.g., Halstead-Reitan) differs from a flexible/hypothesis-driven approach primarily in that:",
+    options: [
+      "The battery approach administers a fixed, standardized set of tests to every patient regardless of presenting concern, while the flexible approach selects tests based on the specific referral question",
+      "The battery approach cannot be used with pediatric populations",
+      "The flexible approach never uses standardized, normed instruments",
+      "The battery approach is exclusively used for forensic evaluations",
+    ],
+    correct: 0,
+    why: {
+      correct: "This is the defining contrast: fixed battery approaches use the same comprehensive set of tests for every examinee, prioritizing comparability, while flexible approaches tailor instrument selection to the individual's history and referral question.",
+      distractor: "The flexible approach still draws from standardized, normed tests — 'flexible' refers to selection strategy, not to abandoning psychometric rigor.",
+    },
+  },
+  {
+    id: "in-05", domain: "instruments",
+    stem: "A client's MMPI-2-RF profile shows a clinically elevated RBS (Response Bias Scale) in the context of a personal injury evaluation. This pattern most directly raises concern about:",
+    options: [
+      "Over-reporting of cognitive symptoms specifically, often relevant in litigation or disability contexts",
+      "General over-reporting of psychiatric symptoms broadly",
+      "Under-reporting of symptoms to appear well-adjusted",
+      "Inconsistent responding due to reading difficulty",
+    ],
+    correct: 0,
+    why: {
+      correct: "RBS was specifically developed to detect over-reported cognitive symptoms, which is why it carries particular weight in personal injury and disability evaluations where secondary gain is a relevant consideration.",
+      distractor: "General psychiatric over-reporting is better captured by scales like F or FBS — RBS's distinguishing feature is its specificity to cognitive complaints, which is exactly what the exam tends to test.",
+    },
+  },
+  {
+    id: "in-06", domain: "instruments",
+    stem: "On the WAIS, a notably large discrepancy between Verbal Comprehension and Perceptual Reasoning index scores should be interpreted with which consideration in mind?",
+    options: [
+      "Large index discrepancies can occur in the standardization sample and require base-rate data before concluding the discrepancy is clinically unusual or meaningful",
+      "Any discrepancy greater than 5 points automatically indicates a learning disability",
+      "The discrepancy invalidates the Full Scale IQ score entirely",
+      "Discrepancies between indices are never clinically meaningful and should be ignored",
+    ],
+    correct: 0,
+    why: {
+      correct: "Index discrepancies of various sizes occur naturally in the general population; competent interpretation requires checking the discrepancy against base-rate tables in the technical manual before treating it as unusual or attributing it to a specific diagnosis.",
+      distractor: "Treating any discrepancy as automatically diagnostic skips the required base-rate step, which is precisely the interpretive error these exam items are designed to catch.",
+    },
+  },
+  {
+    id: "in-07", domain: "instruments",
+    stem: "Which best describes the primary purpose of the Beck Depression Inventory-II (BDI-II) relative to a structured diagnostic interview like the SCID?",
+    options: [
+      "The BDI-II is a brief self-report severity screener, not a diagnostic instrument, while the SCID is a structured interview designed to establish formal diagnoses",
+      "The BDI-II and SCID serve functionally identical purposes and can be used interchangeably",
+      "The BDI-II requires a doctoral-level clinician to administer, while the SCID does not",
+      "The SCID measures symptom severity on a continuous scale, while the BDI-II yields categorical diagnoses",
+    ],
+    correct: 0,
+    why: {
+      correct: "The BDI-II quantifies current depressive symptom severity via self-report and is not, by itself, a diagnostic instrument, whereas the SCID systematically walks through DSM criteria to arrive at formal diagnoses.",
+      distractor: "Reversing which instrument yields severity scores versus diagnoses is the kind of detail-swap distractor common on these exams — the SCID is interview-based and criterion-driven, not a continuous severity scale in the way the BDI-II is.",
+    },
+  },
+
+  // ============================== ETHICS ==============================
+  {
+    id: "et-01", domain: "ethics",
+    stem: "A psychologist is asked by an attorney to release raw test data and protocols directly to a client who has no formal training in test interpretation. According to general ethical guidance on test data release, the psychologist should:",
+    options: [
+      "Release the data only to a person qualified to interpret it, per the client's authorization, consistent with protecting test security and avoiding misinterpretation",
+      "Refuse to release any data under any circumstances, even with proper authorization",
+      "Release the data freely to anyone the client designates, regardless of qualifications",
+      "Release only the final summary scores and never any raw data, regardless of authorization or context",
+    ],
+    correct: 0,
+    why: {
+      correct: "Ethical guidance generally distinguishes test data (which can be released with proper client authorization) from test materials, and emphasizes releasing data to those qualified to interpret it to prevent misuse or misinterpretation, often guided by law and the specific release context.",
+      distractor: "An absolute refusal ignores that client authorization generally does create an obligation to release data in most jurisdictions — the ethical nuance is about to whom and how, not a blanket withholding.",
+    },
+  },
+  {
+    id: "et-02", domain: "ethics",
+    stem: "A psychologist continues to use a cognitive test with norms collected 25 years ago because purchasing the updated edition is costly. What is the primary ethical concern with this practice?",
+    options: [
+      "Outdated norms can produce inaccurate score interpretations due to generational shifts in performance (e.g., the Flynn effect), misrepresenting a client's true relative standing",
+      "Older test editions are always less reliable than newer ones regardless of norms",
+      "Using outdated norms is only a concern in forensic, not clinical, settings",
+      "There is no ethical concern as long as the psychologist discloses the test's age in the report",
+      ],
+    correct: 0,
+    why: {
+      correct: "Population performance on cognitive tests tends to shift over time (commonly discussed via the Flynn effect), so outdated norms can systematically misestimate where a client truly falls relative to current peers — a core competence and validity concern, not just a disclosure issue.",
+      distractor: "Simply disclosing the test's age doesn't resolve the underlying interpretive distortion — disclosure is good practice but doesn't substitute for using an adequately current and appropriate normative comparison.",
+    },
+  },
+  {
+    id: "et-03", domain: "ethics",
+    stem: "A psychologist administers an English-language cognitive battery, without modification, to a recent immigrant who is not a native English speaker, then interprets the results using standard norms. This raises a concern primarily related to:",
+    options: [
+      "Test fairness and the validity of norm-referenced interpretation across linguistic and cultural contexts",
+      "Test-retest reliability over time",
+      "Inter-rater reliability between examiners",
+      "The internal consistency of the test's items",
+    ],
+    correct: 0,
+    why: {
+      correct: "Administering a test in a language or cultural context different from its standardization sample threatens the validity of norm-based interpretation, since the comparison group may not represent the examinee's relevant population — a well-established multicultural assessment competence issue.",
+      distractor: "This scenario isn't about scores changing over repeated administrations (test-retest) or scoring consistency between examiners (inter-rater) — it's about whether the comparison itself is valid for this examinee, a different psychometric question entirely.",
+    },
+  },
+  {
+    id: "et-04", domain: "ethics",
+    stem: "Prior to administering a comprehensive psychological assessment, which element is essential to a legally and ethically adequate informed consent process?",
+    options: [
+      "Explaining the purpose, nature, and limits of confidentiality of the evaluation, including who will receive results, in language the client can reasonably understand",
+      "Providing the client with the full normative dataset used to score the test",
+      "Requiring the client to sign a waiver releasing the psychologist from all liability",
+      "Informed consent is not required for assessment, only for psychotherapy",
+    ],
+    correct: 0,
+    why: {
+      correct: "Adequate informed consent for assessment requires explaining the evaluation's purpose, procedures, and especially the limits of confidentiality (who sees results and why) in accessible language — this is foundational across ethical codes and most jurisdictions' standards.",
+      distractor: "Assessment absolutely requires informed consent in virtually all non-mandated contexts; the false claim that it's only required for therapy is a common conceptual error worth specifically guarding against.",
+    },
+  },
+  {
+    id: "et-05", domain: "ethics",
+    stem: "A psychologist is asked to provide an opinion on a person's psychological functioning based solely on a review of records, without ever directly examining the individual. What is the most important ethical/professional consideration here?",
+    options: [
+      "Clearly disclosing the limitations of the opinion given the absence of direct examination, since conclusions drawn without an interview carry reduced certainty",
+      "This is always prohibited regardless of context or disclosure",
+      "No disclosure is needed if the psychologist has 20+ years of clinical experience",
+      "Record review-based opinions carry the same evidentiary weight as a full evaluation in all contexts",
+    ],
+    correct: 0,
+    why: {
+      correct: "Record reviews can be appropriate in specific contexts (e.g., certain forensic consultations), but ethical practice requires clearly disclosing that no direct examination occurred and that conclusions are correspondingly more limited.",
+      distractor: "Experience level doesn't substitute for the disclosure obligation — the limitation comes from the absence of direct data collection, which years of practice doesn't eliminate.",
+    },
+  },
+  {
+    id: "et-06", domain: "ethics",
+    stem: "A computer-generated, automated narrative report is produced from a client's test responses. According to general ethical guidance on automated test interpretation, the psychologist who uses this report should:",
+    options: [
+      "Treat it as one source of data requiring professional judgment and integration with other clinical information, retaining responsibility for the final interpretation",
+      "Submit the automated report directly to the client or referral source without psychologist review",
+      "Treat the automated narrative as definitive, since it removes the possibility of examiner bias entirely",
+      "Avoid using automated scoring or interpretation services under any circumstances",
+    ],
+    correct: 0,
+    why: {
+      correct: "Automated interpretive reports are tools that assist, not replace, clinical judgment; the psychologist retains professional responsibility for evaluating, integrating, and finalizing any interpretation before it's used or communicated.",
+      distractor: "Treating an automated narrative as 'definitive' and bias-free misunderstands what automation removes — it can reduce certain scoring inconsistencies but does not eliminate the need for clinical judgment about whether the pattern fits this specific person.",
+    },
+  },
+
+  // ========================== CONSTRUCTION ==========================
+  {
+    id: "co-01", domain: "construction",
+    stem: "In classical test theory (CTT), an item's 'difficulty' (p-value) of .85 indicates:",
+    options: [
+      "85% of examinees answered the item correctly, meaning it is a relatively easy item",
+      "The item discriminates very well between high and low scorers",
+      "The item has poor internal consistency with the rest of the scale",
+      "85% of examinees answered the item incorrectly",
+    ],
+    correct: 0,
+    why: {
+      correct: "In CTT, item difficulty (p-value) is simply the proportion of examinees who answered correctly — a p-value of .85 means the item was answered correctly by 85% of test-takers, making it comparatively easy.",
+      distractor: "Difficulty (p-value) and discrimination are separate item statistics — a p-value alone says nothing about how well the item distinguishes high from low performers, which is instead captured by the item-discrimination index.",
+    },
+  },
+  {
+    id: "co-02", domain: "construction",
+    stem: "Which of the following is a key advantage of Item Response Theory (IRT) over Classical Test Theory (CTT) in test development?",
+    options: [
+      "IRT item parameters are theoretically sample-independent, allowing item difficulty/discrimination estimates to generalize better across different examinee groups",
+      "IRT requires substantially smaller sample sizes than CTT to calibrate items",
+      "IRT cannot be used to develop computer-adaptive tests",
+      "CTT and IRT produce mathematically identical item statistics, so there is no practical difference",
+    ],
+    correct: 0,
+    why: {
+      correct: "A core theoretical advantage of IRT is that item parameters are intended to be invariant across different examinee samples (within model assumptions), unlike CTT statistics like p-values, which shift depending on the specific sample tested.",
+      distractor: "IRT typically requires larger, not smaller, samples to stably estimate item parameters, which is actually one of its practical drawbacks relative to CTT — a frequently tested reversal.",
+    },
+  },
+  {
+    id: "co-03", domain: "construction",
+    stem: "A test developer conducts a factor analysis during scale development and finds that a 40-item pool loads cleanly onto three distinct factors rather than the single factor originally hypothesized. What is the most appropriate interpretation?",
+    options: [
+      "The construct may be multidimensional rather than unidimensional, and the scale's structure (and possibly subscales) should be reconsidered accordingly",
+      "The test should be discarded entirely, since unidimensionality is always required",
+      "Factor analysis results have no bearing on a test's construct validity",
+      "The sample size used must have been too small for valid analysis",
+    ],
+    correct: 0,
+    why: {
+      correct: "Factor analysis is a primary tool for examining a construct's internal structure; finding multiple factors suggests the construct may genuinely be multidimensional, which often leads to developing subscales rather than abandoning the measure.",
+      distractor: "Unidimensionality isn't a universal requirement for all tests — many well-validated instruments are explicitly multidimensional with separate, meaningful subscales (e.g., many personality and intelligence measures).",
+    },
+  },
+  {
+    id: "co-04", domain: "construction",
+    stem: "During item analysis, a multiple-choice item shows a negative point-biserial correlation. What does this indicate?",
+    options: [
+      "Examinees who scored higher overall on the test were more likely to get this particular item wrong, suggesting a flawed or miskeyed item",
+      "The item is functioning exactly as intended and should be retained as-is",
+      "The item is too easy and should be made more difficult",
+      "The item has excellent discrimination and should be prioritized in the final form",
+    ],
+    correct: 0,
+    why: {
+      correct: "A negative point-biserial means higher-scoring examinees did worse on that specific item than lower-scoring examinees — a red flag typically pointing to a miskeyed answer, ambiguous wording, or a genuinely poor item that should be revised or dropped.",
+      distractor: "A negative point-biserial is the opposite of strong discrimination; good items show a positive correlation between getting the item right and scoring well overall, so calling this 'excellent discrimination' inverts the actual finding.",
+    },
+  },
+
+  // =============================== CASE ===============================
+  {
+    id: "ca-01", domain: "case",
+    stem: "A 68-year-old patient is referred for evaluation of progressive memory decline over 18 months, with family reporting word-finding difficulty and getting lost in familiar places. Which assessment approach is most appropriate as a first step?",
+    options: [
+      "A comprehensive neuropsychological battery assessing multiple cognitive domains (memory, language, executive function, visuospatial skills) alongside a clinical interview and collateral history",
+      "A single brief screening measure (e.g., MMSE) alone, sufficient for full differential diagnosis",
+      "A personality inventory such as the MMPI-2, since memory complaints are typically somatic presentations of depression",
+      "Projective testing exclusively, to assess underlying emotional contributors to the cognitive complaints",
+    ],
+    correct: 0,
+    why: {
+      correct: "Progressive, multi-domain cognitive decline with collateral corroboration calls for a comprehensive battery covering memory, language, executive function, and visuospatial domains, since differentiating dementia subtypes (and ruling out reversible causes) requires more than a brief screen.",
+      distractor: "A brief screener like the MMSE is useful for initial gross screening but lacks the sensitivity and domain coverage needed for a full differential diagnosis in a case this complex — it's a first-pass tool, not a comprehensive evaluation.",
+    },
+  },
+  {
+    id: "ca-02", domain: "case",
+    stem: "A child is referred for a possible specific learning disorder. Testing reveals average-range Full Scale IQ but a Processing Speed Index more than two standard deviations below the child's other indices, alongside slow, effortful handwriting reported by teachers. What does this pattern most directly suggest for next steps?",
+    options: [
+      "Further targeted evaluation of processing speed-related academic impacts (e.g., written expression, timed tasks) rather than concluding broad intellectual impairment",
+      "The Full Scale IQ score should be discarded entirely and not reported",
+      "The child should automatically be diagnosed with an intellectual disability based on this index discrepancy",
+      "No further evaluation is warranted, since the Full Scale IQ falls in the average range",
+    ],
+    correct: 0,
+    why: {
+      correct: "A significant, isolated Processing Speed weakness against an otherwise average profile points toward investigating a specific, processing-speed-linked impairment (consistent with the teacher-reported handwriting concern) rather than a global intellectual deficit.",
+      distractor: "Stopping evaluation because the Full Scale IQ is average ignores that a composite score can mask a clinically significant, isolated weakness — exactly why index-level interpretation matters in cases like this.",
+    },
+  },
+  {
+    id: "ca-03", domain: "case",
+    stem: "During a pre-employment psychological evaluation for a public-safety position, a candidate's MMPI-2 profile shows a markedly low score on the L (Lie) scale alongside an otherwise unremarkable clinical profile. How should the examiner most appropriately interpret this?",
+    options: [
+      "A low L scale generally suggests candor and a willingness to admit minor faults, and is not itself a cause for concern unless paired with other validity indicators of an invalid profile",
+      "A low L scale always invalidates the entire protocol regardless of other validity indicators",
+      "A low L scale indicates the candidate is malingering psychological impairment",
+      "A low L scale is only interpretable in forensic, never employment, evaluation contexts",
+    ],
+    correct: 0,
+    why: {
+      correct: "Low L scores typically reflect openness about minor flaws or unconventional attitudes rather than pathology, and on their own (absent other validity concerns) are not considered a red flag the way an elevated L or other validity scale elevation would be.",
+      distractor: "Malingering of impairment is associated with elevated, not low, scores on over-reporting indicators — a low L scale runs in the opposite direction of what malingering profiles typically show.",
+    },
+  },
+  {
+    id: "ca-04", domain: "case",
+    stem: "A psychologist is evaluating a bilingual client whose dominant language is Spanish, but the only available standardized cognitive battery is normed and validated in English. The client's English is conversational but not academic. What is the most defensible course of action?",
+    options: [
+      "Seek an appropriately normed Spanish-language or bilingual instrument where available, and if none exists, administer with extreme caution while explicitly noting validity limitations tied to language mismatch in the report",
+      "Proceed with standard English administration and interpretation without modification or comment, since the client is conversationally fluent",
+      "Decline to conduct any evaluation under any circumstances",
+      "Have a family member translate the test items in real time during standard administration",
+    ],
+    correct: 0,
+    why: {
+      correct: "Best practice prioritizes using an instrument validated for the client's linguistic/cultural background when one exists; where it doesn't, transparency about validity limitations in the written report is essential rather than presenting results as if no language confound exists.",
+      distractor: "Having an untrained family member translate in real time introduces uncontrolled deviations from standardized administration and a confidentiality/dual-relationship concern, undermining both validity and ethical practice — it's not a safe workaround.",
+    },
+  },
+  {
+    id: "ca-05", domain: "case",
+    stem: "A defendant's competency to stand trial is being evaluated. The forensic evaluator administers a competency-specific instrument (e.g., assessing understanding of courtroom proceedings) alongside a general cognitive measure. Why is the competency-specific instrument necessary rather than relying on the cognitive measure alone?",
+    options: [
+      "Competency to stand trial is a legal, functional construct tied to specific abilities (understanding charges, assisting counsel), which general cognitive ability does not directly or fully capture",
+      "General cognitive measures are never admissible in forensic proceedings",
+      "Competency-specific instruments replace the need for any clinical interview",
+      "A low Full Scale IQ score is, by itself, both necessary and sufficient to establish incompetency",
+    ],
+    correct: 0,
+    why: {
+      correct: "Competency is a functional-legal standard about specific trial-related abilities, not simply general intelligence; someone can have average cognitive ability and still lack relevant competency-related understanding, or vice versa, so a targeted instrument addresses the actual legal question.",
+      distractor: "A low IQ score alone is neither necessary nor sufficient for an incompetency finding — competency turns on the specific functional abilities related to the legal proceeding, not a general ability threshold.",
+    },
+  },
+];
+
+// ---------------------------------------------------------------------
+// TEMPLATED QUESTIONS — same concept, regenerated values each draw,
+// so repeated practice doesn't mean memorizing one fixed number/name.
+// ---------------------------------------------------------------------
+const TEMPLATED_QUESTIONS = [
+
+  // Reliability coefficient interpretation, randomized coefficient + domain framing
+  {
+    id: "tpl-rel",
+    domain: "theory",
+    vars: () => {
+      const r = pick([0.92, 0.88, 0.95, 0.90]);
+      const context = pick([
+        "a clinical diagnostic interview rating scale",
+        "a high-stakes licensing examination",
+        "a brief mood screening checklist",
+        "a structured neuropsychological battery subtest",
+      ]);
+      return { r, context };
+    },
+    stem: (v) => `A reliability coefficient of ${v.r.toFixed(2)} is reported for ${v.context}. How should this coefficient generally be characterized for a measure used to inform individual clinical decisions?`,
+    options: (v) => {
+      const base = ["Strong, and generally acceptable for individual decision-making", "Weak, and inadequate for any practical use", "Moderate, but only acceptable for group-level research", "Uninterpretable without knowing the test's validity coefficient"];
+      return base;
+    },
+    correct: () => 0,
+    why: {
+      correct: "Coefficients in the .85-.95+ range are generally considered strong and within the range typically expected for instruments used to make individual-level clinical decisions, since they indicate a high proportion of true-score variance relative to error.",
+      distractor: "Reliability and validity are distinct properties measured separately — a strong reliability coefficient is interpretable and meaningful on its own terms without first needing a validity figure.",
+    },
+  },
+
+  // Validity type with randomized scenario framing
+  {
+    id: "tpl-val",
+    domain: "theory",
+    vars: () => {
+      const setup = pick([
+        { measure: "a college admissions test", outcome: "first-year GPA measured one year later", type: "predictive" },
+        { measure: "a new burnout inventory", outcome: "an established, well-validated burnout scale given the same day", type: "concurrent" },
+        { measure: "a pre-employment integrity test", outcome: "supervisor-rated job performance collected six months later", type: "predictive" },
+        { measure: "a brief anxiety screener", outcome: "a longer, well-validated anxiety inventory administered in the same session", type: "concurrent" },
+      ]);
+      return setup;
+    },
+    stem: (v) => `A researcher correlates scores on ${v.measure} with ${v.outcome}. Which type of validity evidence does this design provide?`,
+    options: (v) => {
+      const opts = ["Predictive validity", "Concurrent validity", "Content validity", "Face validity"];
+      // Move the correct type to index 0 conceptually; randomization of display order happens at render time
+      const correctLabel = v.type === "predictive" ? "Predictive validity" : "Concurrent validity";
+      const ordered = [correctLabel, ...opts.filter(o => o !== correctLabel)];
+      return ordered;
+    },
+    correct: () => 0,
+    why: {
+      correct: "The distinguishing factor between predictive and concurrent validity is strictly the timing of the criterion measure relative to the predictor: a future-measured outcome signals predictive validity, while a same-session criterion signals concurrent validity.",
+      distractor: "Content validity concerns whether items adequately sample the domain of interest and is established through expert judgment, not through correlating scores with an external criterion at any time point — so it doesn't fit a correlational design like this one.",
+    },
+  },
+
+  // Index/percentile interpretation with randomized standard score
+  {
+    id: "tpl-score",
+    domain: "instruments",
+    vars: () => {
+      const score = pick([70, 115, 130, 85, 145]);
+      // mean 100, SD 15 standard score scale
+      const z = (score - 100) / 15;
+      let percentile;
+      if (score === 70) percentile = "approximately the 2nd";
+      else if (score === 85) percentile = "approximately the 16th";
+      else if (score === 115) percentile = "approximately the 84th";
+      else if (score === 130) percentile = "approximately the 98th";
+      else percentile = "above the 99.9th";
+      return { score, percentile };
+    },
+    stem: (v) => `On a standard score scale with a mean of 100 and standard deviation of 15, a client obtains a score of ${v.score}. Approximately which percentile does this correspond to?`,
+    options: (v) => [v.percentile + " percentile", "Exactly the 50th percentile regardless of score", "This cannot be determined without the raw score", "Approximately the 50th percentile plus or minus the SEM only"],
+    correct: () => 0,
+    why: {
+      correct: "Standard scores on a mean-100/SD-15 scale map onto a normal curve in well-established ways; converting the score's distance from the mean in SD units gives the corresponding percentile rank directly.",
+      distractor: "Claiming the raw score is required confuses standard scores with raw scores — by definition, a properly derived standard score already incorporates the normative comparison needed to estimate a percentile.",
+    },
+  },
+
+  // Ethics scenario with randomized professional context
+  {
+    id: "tpl-ethics",
+    domain: "ethics",
+    vars: () => {
+      const role = pick(["a school psychologist", "an independent forensic evaluator", "a hospital-based neuropsychologist", "a psychologist in private practice"]);
+      const pressure = pick([
+        "a parent who is also an attorney demands the raw protocols be handed over immediately, without a formal release",
+        "an insurance company requests the complete raw test data be faxed to a non-clinical claims adjuster",
+        "a school administrator asks for the child's raw answer sheets to be placed in a general, widely-accessible file",
+        "opposing counsel in a custody dispute requests raw data be sent directly to the parents involved in the litigation",
+      ]);
+      return { role, pressure };
+    },
+    stem: (v) => `${v.role[0].toUpperCase() + v.role.slice(1)} completes an assessment, and ${v.pressure}. What is the most ethically appropriate response?`,
+    options: () => [
+      "Decline to release raw data to an unqualified party, and instead direct the request through a proper, authorized channel to someone qualified to interpret the materials",
+      "Comply immediately to avoid any conflict, since any requester with a connection to the case is automatically entitled to raw data",
+      "Destroy the raw data entirely to avoid the dispute",
+      "Release the data only if the requester pays an additional fee",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Across these variations, the underlying principle is the same: raw test data should go to qualified recipients through proper authorization channels, protecting against misinterpretation and preserving test security, regardless of who is applying pressure.",
+      distractor: "Treating any connection to the case (parent, attorney, administrator, opposing counsel) as automatic entitlement skips the actual safeguard, which is about the recipient's qualification to interpret the material and proper authorization, not their relationship to the proceeding.",
+    },
+  },
+
+  // Sensitivity/specificity with randomized numbers
+  {
+    id: "tpl-sens",
+    domain: "theory",
+    vars: () => {
+      const pair = pick([
+        { sens: 0.90, spec: 0.55, weak: "specificity", consequence: "false positives" },
+        { sens: 0.50, spec: 0.92, weak: "sensitivity", consequence: "false negatives" },
+        { sens: 0.97, spec: 0.40, weak: "specificity", consequence: "false positives" },
+        { sens: 0.45, spec: 0.95, weak: "sensitivity", consequence: "false negatives" },
+      ]);
+      return pair;
+    },
+    stem: (v) => `A diagnostic screening tool has a sensitivity of ${v.sens.toFixed(2)} and a specificity of ${v.spec.toFixed(2)}. Given the relatively low ${v.weak}, what is the main practical risk of relying on this tool?`,
+    options: (v) => [
+      `An elevated rate of ${v.consequence}`,
+      v.consequence === "false positives" ? "An elevated rate of false negatives" : "An elevated rate of false positives",
+      "The test's internal consistency is necessarily compromised",
+      "The test cannot be scored using standard procedures",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Low sensitivity drives false negatives (missed true cases) and low specificity drives false positives (incorrectly flagged non-cases) — matching the specific weak parameter to its corresponding error type is the core skill these items test.",
+      distractor: "Swapping sensitivity and specificity's associated error types is the single most common mistake on items like this, which is exactly why the exam tests it with varied numbers rather than letting you memorize one fixed pairing.",
+    },
+  },
+];
+
+// ---------------------------------------------------------------------
+// Build a usable, flattened pool at runtime: static questions are used
+// as-is; templated questions are "drawn" (vars resolved) fresh each
+// time buildPool() runs, so every quiz/reset produces new values.
+// ---------------------------------------------------------------------
+function drawTemplated(tpl) {
+  const v = tpl.vars();
+  return {
+    id: tpl.id + "-" + Math.random().toString(36).slice(2, 7),
+    domain: tpl.domain,
+    stem: tpl.stem(v),
+    options: tpl.options(v),
+    correct: typeof tpl.correct === "function" ? tpl.correct(v) : tpl.correct,
+    why: tpl.why,
+    templated: true,
+  };
+}
+
+function buildPool() {
+  const fromStatic = STATIC_QUESTIONS.map(q => ({ ...q }));
+  const fromTemplated = TEMPLATED_QUESTIONS.map(drawTemplated);
+  return [...fromStatic, ...fromTemplated];
+}
+</script>
+<script>/* =====================================================================
+   PSYCHOLOGICAL ASSESSMENT DRILL — APP ENGINE
+   All quiz logic: pool building, shuffle, domain filter, session state,
+   rendering, answer handling, rationale, scoring, reliability strip,
+   reset, and random-question mode.
+   ===================================================================== */
+
+"use strict";
+
+// ─────────────────────────────────────────────────────────────────────
+// Constants & config
+// ─────────────────────────────────────────────────────────────────────
+const LETTERS = ["A", "B", "C", "D"];
+const ALL_DOMAINS = Object.keys(DOMAINS);
+const BATCH_SIZE = 5;           // questions shown per batch in sequential mode
+
+// ─────────────────────────────────────────────────────────────────────
+// Session state
+// ─────────────────────────────────────────────────────────────────────
+const state = {
+  pool:            [],    // current full question pool (rebuilt on reset)
+  queue:           [],    // remaining questions to show (shuffled copies)
+  answered:        [],    // { id, correct, domain } for session history
+  activeDomain:    "all", // "all" | domain key
+  mode:            "sequential", // "sequential" | "random"
+  streak:          0,
+  maxStreak:       0,
+  // per-question display state (for currently visible batch)
+  revealed:        new Set(), // question ids that have been answered (revealed)
+};
+
+// ─────────────────────────────────────────────────────────────────────
+// Utilities
+// ─────────────────────────────────────────────────────────────────────
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pct(n, d) {
+  if (d === 0) return "—";
+  return Math.round((n / d) * 100) + "%";
+}
+
+// Shuffle options within a question, keeping track of where the
+// correct answer moved so we can still check it properly.
+function shuffleOptions(q) {
+  const indices = [0, 1, 2, 3];
+  const shuffledIndices = shuffle(indices);
+  const newOptions = shuffledIndices.map(i => q.options[i]);
+  const newCorrect = shuffledIndices.indexOf(q.correct);
+  return { ...q, options: newOptions, correct: newCorrect, _shuffleKey: shuffledIndices.join(",") };
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// DOM references
+// ─────────────────────────────────────────────────────────────────────
+const $area       = document.getElementById("quizArea");
+const $resetBtn   = document.getElementById("resetBtn");
+const $randomBtn  = document.getElementById("randomBtn");
+const $fill       = document.getElementById("reliabilityFill");
+const $answered   = document.getElementById("statAnswered");
+const $correct    = document.getElementById("statCorrect");
+const $accuracy   = document.getElementById("statAccuracy");
+const $streak     = document.getElementById("statStreak");
+const $controls   = document.getElementById("domainControls");
+
+// ─────────────────────────────────────────────────────────────────────
+// Reliability strip
+// Updates the visual strip based on session accuracy — behaves like a
+// running reliability coefficient, filling / shifting color as you go.
+// ─────────────────────────────────────────────────────────────────────
+function updateStrip() {
+  const total  = state.answered.length;
+  const nRight = state.answered.filter(a => a.correct).length;
+  if (total === 0) { $fill.style.width = "0%"; return; }
+  const acc = nRight / total;
+  // Fill width: mapped from ~20% (cold start, minimal evidence) up to
+  // full width as the session builds. We use a sqrt curve so early
+  // correct answers give visible reinforcement, later ones refine it.
+  const progress = Math.min(total / 30, 1);            // max out at 30 questions
+  const accuracy = acc;
+  const fill = ((progress * 0.6) + (accuracy * 0.4)) * 100;
+  $fill.style.width = Math.max(fill, total > 0 ? 5 : 0) + "%";
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// Score panel
+// ─────────────────────────────────────────────────────────────────────
+function updateStats() {
+  const total  = state.answered.length;
+  const nRight = state.answered.filter(a => a.correct).length;
+  $answered.textContent = total;
+  $correct.textContent  = nRight;
+  $accuracy.textContent = pct(nRight, total);
+  $streak.textContent   = state.streak;
+  updateStrip();
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// Domain chips (filters)
+// ─────────────────────────────────────────────────────────────────────
+function buildDomainChips() {
+  const rail = document.getElementById("chipRail");
+  rail.innerHTML = "";
+
+  const allChip = document.createElement("button");
+  allChip.className = "chip" + (state.activeDomain === "all" ? " is-active" : "");
+  allChip.type = "button";
+  allChip.textContent = "All domains";
+  allChip.dataset.domain = "all";
+  allChip.addEventListener("click", () => handleDomainChange("all"));
+  rail.appendChild(allChip);
+
+  ALL_DOMAINS.forEach(key => {
+    const chip = document.createElement("button");
+    chip.className = "chip" + (state.activeDomain === key ? " is-active" : "");
+    chip.type = "button";
+    chip.textContent = DOMAINS[key].short;
+    chip.dataset.domain = key;
+    chip.addEventListener("click", () => handleDomainChange(key));
+    rail.appendChild(chip);
+  });
+}
+
+function handleDomainChange(domain) {
+  state.activeDomain = domain;
+  buildDomainChips();
+  // Rebuild queue from the full pool filtered to the selected domain,
+  // excluding already-answered question IDs in this session.
+  rebuildQueue();
+  renderBatch();
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// Pool & queue management
+// ─────────────────────────────────────────────────────────────────────
+function rebuildPool() {
+  // Build fresh pool with newly-drawn templated values
+  state.pool = buildPool().map(q => shuffleOptions(q));
+}
+
+function rebuildQueue() {
+  const answeredIds = new Set(state.answered.map(a => a.id));
+  const filtered = state.pool.filter(q => {
+    const domainMatch = state.activeDomain === "all" || q.domain === state.activeDomain;
+    const notAnswered  = !answeredIds.has(q.id);
+    return domainMatch && notAnswered;
+  });
+  state.queue = shuffle(filtered);
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// Rendering helpers
+// ─────────────────────────────────────────────────────────────────────
+function buildItemCard(q, index, isRandom = false) {
+  const card = document.createElement("article");
+  card.className = "item-card";
+  card.dataset.qid = q.id;
+
+  // Meta row
+  const meta = document.createElement("div");
+  meta.className = "item-card__meta";
+
+  const num = document.createElement("span");
+  num.className = "item-number";
+  if (isRandom) {
+    num.innerHTML = `<strong>Practice</strong> — random draw`;
+  } else {
+    const sessionTotal = state.answered.length + index + 1;
+    num.innerHTML = `Item&nbsp;<strong>${sessionTotal}</strong>`;
+  }
+
+  const tag = document.createElement("span");
+  tag.className = "domain-tag";
+  tag.textContent = DOMAINS[q.domain].short;
+
+  meta.appendChild(num);
+  meta.appendChild(tag);
+  card.appendChild(meta);
+
+  // Stem
+  const stem = document.createElement("p");
+  stem.className = "item-stem";
+  stem.textContent = q.stem;
+  card.appendChild(stem);
+
+  // Options
+  const optList = document.createElement("div");
+  optList.className = "options-list";
+
+  q.options.forEach((optText, i) => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.type = "button";
+    btn.dataset.idx = i;
+
+    const letter = document.createElement("span");
+    letter.className = "option__letter";
+    letter.textContent = LETTERS[i];
+    btn.appendChild(letter);
+
+    const text = document.createElement("span");
+    text.textContent = optText;
+    btn.appendChild(text);
+
+    btn.addEventListener("click", () => handleAnswer(q, i, card));
+    optList.appendChild(btn);
+  });
+  card.appendChild(optList);
+
+  // Rationale panel (hidden until answered)
+  const rat = document.createElement("div");
+  rat.className = "rationale";
+  rat.id = "rat-" + q.id;
+
+  const ratCorrect = document.createElement("div");
+  ratCorrect.className = "rationale__block";
+  ratCorrect.innerHTML = `
+    <span class="rationale__label rationale__label--correct">Why this answer is correct</span>
+    <p class="rationale__text">${q.why.correct}</p>
+  `;
+  const ratTrap = document.createElement("div");
+  ratTrap.className = "rationale__block";
+  ratTrap.innerHTML = `
+    <span class="rationale__label rationale__label--trap">Why the tempting distractor is wrong</span>
+    <p class="rationale__text">${q.why.distractor}</p>
+  `;
+  rat.appendChild(ratCorrect);
+  rat.appendChild(ratTrap);
+  card.appendChild(rat);
+
+  // Footer
+  const footer = document.createElement("div");
+  footer.className = "item-footer";
+
+  const flag = document.createElement("span");
+  flag.className = "feedback-flag";
+  flag.id = "flag-" + q.id;
+  footer.appendChild(flag);
+
+  const nextBtn = document.createElement("button");
+  nextBtn.className = "btn";
+  nextBtn.type = "button";
+  nextBtn.textContent = "Next question →";
+  nextBtn.style.display = "none";
+  nextBtn.id = "next-" + q.id;
+  nextBtn.addEventListener("click", () => {
+    if (isRandom) {
+      showRandomQuestion();
+    } else {
+      advanceQueue();
+    }
+  });
+  footer.appendChild(nextBtn);
+
+  card.appendChild(footer);
+  return card;
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// Answer handling
+// ─────────────────────────────────────────────────────────────────────
+function handleAnswer(q, chosenIdx, card) {
+  if (state.revealed.has(q.id)) return; // already answered
+  state.revealed.add(q.id);
+
+  const isCorrect = chosenIdx === q.correct;
+
+  // Update session stats
+  state.answered.push({ id: q.id, correct: isCorrect, domain: q.domain });
+  if (isCorrect) {
+    state.streak++;
+    if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+  } else {
+    state.streak = 0;
+  }
+  updateStats();
+
+  // Style options
+  const options = card.querySelectorAll(".option");
+  options.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.correct) {
+      if (i === chosenIdx) {
+        btn.classList.add("is-correct");
+      } else {
+        btn.classList.add("is-revealed-correct-unselected");
+      }
+    } else if (i === chosenIdx) {
+      btn.classList.add("is-incorrect");
+    }
+  });
+
+  // Show rationale
+  const rat = card.querySelector(".rationale");
+  rat.classList.add("is-visible");
+
+  // Feedback flag
+  const flag = card.querySelector(".feedback-flag");
+  if (isCorrect) {
+    flag.textContent = "✓ Correct";
+    flag.classList.add("feedback-flag--correct", "is-visible");
+  } else {
+    flag.textContent = "✗ Incorrect";
+    flag.classList.add("feedback-flag--incorrect", "is-visible");
+  }
+
+  // Show next button
+  const nextBtn = card.querySelector('[id^="next-"]');
+  nextBtn.style.display = "inline-block";
+
+  // Scroll rationale into view gently
+  setTimeout(() => {
+    rat.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, 120);
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// Sequential mode — batch rendering
+// ─────────────────────────────────────────────────────────────────────
+function renderBatch() {
+  $area.innerHTML = "";
+  state.revealed.clear();
+
+  if (state.mode === "random") return; // random mode handled separately
+
+  if (state.queue.length === 0) {
+    renderEndState();
+    return;
+  }
+
+  const batch = state.queue.slice(0, BATCH_SIZE);
+  batch.forEach((q, i) => {
+    const card = buildItemCard(q, i, false);
+    $area.appendChild(card);
+  });
+
+  // Only show the first card interactable, rest locked visually via
+  // "pending" state — we surface them as the user steps through
+  lockPendingCards();
+}
+
+function lockPendingCards() {
+  // In sequential mode, only the first unanswered card is "live"
+  // All subsequent cards in the DOM are greyed out until unlocked
+  const cards = $area.querySelectorAll(".item-card");
+  cards.forEach((card, idx) => {
+    const qid = card.dataset.qid;
+    if (idx > 0 && !state.revealed.has(qid)) {
+      card.style.opacity = "0.38";
+      card.style.pointerEvents = "none";
+      card.style.userSelect = "none";
+    } else {
+      card.style.opacity = "";
+      card.style.pointerEvents = "";
+      card.style.userSelect = "";
+    }
+  });
+}
+
+function unlockNextCard() {
+  const cards = $area.querySelectorAll(".item-card");
+  let firstLocked = null;
+  for (let i = 0; i < cards.length; i++) {
+    const qid = cards[i].dataset.qid;
+    if (!state.revealed.has(qid)) {
+      firstLocked = cards[i];
+      break;
+    }
+  }
+  if (firstLocked) {
+    firstLocked.style.opacity = "";
+    firstLocked.style.pointerEvents = "";
+    firstLocked.style.userSelect = "";
+    setTimeout(() => {
+      firstLocked.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 80);
+  }
+}
+
+function advanceQueue() {
+  // After "Next question" in sequential mode — check if current batch
+  // is exhausted, then load next batch or end state.
+  const allCards = $area.querySelectorAll(".item-card");
+  const anyUnrevealed = [...allCards].some(c => !state.revealed.has(c.dataset.qid));
+
+  if (anyUnrevealed) {
+    // Still cards in the batch to answer — just unlock the next one
+    unlockNextCard();
+  } else {
+    // Batch done — advance the queue and render next batch
+    rebuildQueue(); // regenerate from remaining unanswered
+    renderBatch();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+// When we click Next and there's a pending unlocked card, just unlock it.
+// We do this by patching handleAnswer to call unlockNextCard instead of
+// waiting for the Next button when in batch mode after answering.
+// Actually: we already show Next button per-card. The Next button in a
+// batch does unlockNextCard() or renderBatch() as needed above.
+
+// ─────────────────────────────────────────────────────────────────────
+// Random question mode
+// ─────────────────────────────────────────────────────────────────────
+function showRandomQuestion() {
+  state.mode = "random";
+  $area.innerHTML = "";
+  state.revealed.clear();
+
+  // Draw one random question from the full pool (all domains, re-shuffle options)
+  const freshPool = buildPool().map(q => shuffleOptions(q));
+  const q = freshPool[Math.floor(Math.random() * freshPool.length)];
+
+  const card = buildItemCard(q, 0, true);
+  $area.appendChild(card);
+
+  // Override the Next button for random mode to draw another random Q
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// End state
+// ─────────────────────────────────────────────────────────────────────
+function renderEndState() {
+  const total  = state.answered.length;
+  const nRight = state.answered.filter(a => a.correct).length;
+  const acc    = total > 0 ? Math.round((nRight / total) * 100) : 0;
+
+  // Domain breakdown
+  const domainStats = {};
+  ALL_DOMAINS.forEach(d => {
+    const dAnswers = state.answered.filter(a => a.domain === d);
+    domainStats[d] = {
+      total: dAnswers.length,
+      correct: dAnswers.filter(a => a.correct).length,
+    };
+  });
+
+  let grade = "—";
+  if (acc >= 90) grade = "Excellent — well above the pass threshold";
+  else if (acc >= 80) grade = "Strong — comfortably within passing range";
+  else if (acc >= 70) grade = "Solid — approaching passing, keep drilling";
+  else if (acc >= 60) grade = "Developing — focused review recommended";
+  else grade = "Needs work — revisit core concepts, then retest";
+
+  const domainHTML = ALL_DOMAINS
+    .filter(d => domainStats[d].total > 0)
+    .map(d => {
+      const s = domainStats[d];
+      const p = Math.round((s.correct / s.total) * 100);
+      const barW = p;
+      const barColor = p >= 80 ? "var(--green)" : p >= 60 ? "var(--ochre)" : "var(--brick)";
+      return `
+        <div style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:13px;">
+            <span style="font-weight:600;">${DOMAINS[d].label}</span>
+            <span style="font-family:var(--font-mono);color:var(--ink-soft);">${s.correct}/${s.total} &nbsp;(${p}%)</span>
+          </div>
+          <div style="height:6px;background:var(--line-soft);border-radius:3px;overflow:hidden;">
+            <div style="height:100%;width:${barW}%;background:${barColor};border-radius:3px;transition:width 0.6s ease;"></div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+  $area.innerHTML = `
+    <div class="end-state">
+      <p style="font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ochre);margin:0 0 10px;">Session complete</p>
+      <h2 class="end-state__title">${acc}% accuracy &nbsp;·&nbsp; ${nRight} of ${total} correct</h2>
+      <p class="end-state__sub" style="margin-bottom:8px;">${grade}</p>
+      <p class="end-state__sub" style="margin-bottom:28px;">Peak streak: <strong>${state.maxStreak}</strong> consecutive correct answers</p>
+
+      ${domainHTML ? `
+        <div style="max-width:440px;margin:0 auto 28px;text-align:left;">
+          <p style="font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-soft);margin:0 0 14px;">Domain breakdown</p>
+          ${domainHTML}
+        </div>
+      ` : ""}
+
+      <div class="end-state__buttons">
+        <button class="btn" onclick="initSession()" type="button">Start new session</button>
+        <button class="btn btn--ghost" onclick="showRandomQuestion()" type="button">Random practice</button>
+      </div>
+    </div>
+  `;
+
+  // Animate the domain bars in
+  setTimeout(() => {
+    $area.querySelectorAll("[style*='width:0%']").forEach(el => {
+      el.style.width = el.style.width; // trigger reflow
+    });
+  }, 100);
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// Session init / reset
+// ─────────────────────────────────────────────────────────────────────
+function initSession() {
+  state.answered  = [];
+  state.streak    = 0;
+  state.maxStreak = 0;
+  state.mode      = "sequential";
+  state.activeDomain = "all";
+  state.revealed  = new Set();
+
+  rebuildPool();   // fresh templated values each reset
+  rebuildQueue();
+  buildDomainChips();
+  updateStats();
+  renderBatch();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// Button event listeners
+// ─────────────────────────────────────────────────────────────────────
+const $confirmBar = document.getElementById("confirmBar");
+const $confirmYes = document.getElementById("confirmYes");
+const $confirmNo  = document.getElementById("confirmNo");
+
+function showConfirm() {
+  $confirmBar.classList.add("is-visible");
+  setTimeout(() => $confirmBar.scrollIntoView({ behavior: "smooth", block: "nearest" }), 50);
+}
+function hideConfirm() {
+  $confirmBar.classList.remove("is-visible");
+}
+
+$resetBtn.addEventListener("click", () => {
+  if (state.answered.length === 0 && state.mode === "sequential") {
+    rebuildPool();
+    rebuildQueue();
+    renderBatch();
+    return;
+  }
+  showConfirm();
+});
+$confirmYes.addEventListener("click", () => {
+  hideConfirm();
+  initSession();
+});
+$confirmNo.addEventListener("click", hideConfirm);
+
+$randomBtn.addEventListener("click", () => {
+  showRandomQuestion();
+});
+
+// ─────────────────────────────────────────────────────────────────────
+// Boot
+// ─────────────────────────────────────────────────────────────────────
+document.addEventListener("DOMContentLoaded", () => {
+  initSession();
+});
+</script>
+</body>
+</html>
