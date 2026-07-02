@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F7F5F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161C1A" media="(prefers-color-scheme: dark)">
-<title>Assessment Psychological Assessment Drill</title>
+<title>Assessment Practice — Psychological Assessment Drill</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Mono:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1103,6 +1103,284 @@ const STATIC_QUESTIONS = [
       distractor: "A low IQ score alone is neither necessary nor sufficient for an incompetency finding — competency turns on the specific functional abilities related to the legal proceeding, not a general ability threshold.",
     },
   },
+
+  // ─── INSTRUMENTS (new: in-08 → in-10) ───────────────────────────
+  {
+    id: "in-08", domain: "instruments",
+    stem: "The Conners Rating Scales are most specifically designed to assess which condition across informant perspectives (parent, teacher, self)?",
+    options: [
+      "Attention-Deficit/Hyperactivity Disorder symptoms across settings",
+      "Autism spectrum disorder severity",
+      "Childhood depression and anxiety comorbidity",
+      "Intellectual disability adaptive functioning",
+    ],
+    correct: 0,
+    why: {
+      correct: "The Conners scales were developed specifically to quantify ADHD-related symptoms (inattention, hyperactivity, impulsivity) across multiple informants and settings, making them a gold-standard dimensional measure for ADHD assessment.",
+      distractor: "Autism spectrum disorder has its own specialist tools (ADOS-2, ADI-R); the Conners' focus is ADHD symptomatology, and conflating the two is a common exam-level error given some symptom overlap between ADHD and ASD.",
+    },
+  },
+  {
+    id: "in-09", domain: "instruments",
+    stem: "A psychologist administering the Trail Making Test (TMT) notes that a client completes Part A within normal limits but is severely impaired on Part B. What cognitive process does this dissociation most directly implicate?",
+    options: [
+      "Executive function, specifically cognitive flexibility and set-shifting, rather than basic processing speed alone",
+      "Verbal memory encoding",
+      "Visuospatial construction ability",
+      "Sustained attention over an extended period",
+    ],
+    correct: 0,
+    why: {
+      correct: "Part A requires only sequential number-connecting (processing speed + visual scanning), while Part B alternates between numbers and letters — the added demand is set-shifting/cognitive flexibility. A Part B–only deficit with intact Part A isolates executive dysfunction.",
+      distractor: "Sustained attention is better measured by continuous performance tests; the TMT Part A vs B dissociation specifically targets the executive component of alternating between two sequences, not duration-based vigilance.",
+    },
+  },
+  {
+    id: "in-10", domain: "instruments",
+    stem: "Which of the following best describes a key difference between the PAI (Personality Assessment Inventory) and the MMPI-2?",
+    options: [
+      "The PAI uses non-overlapping scales developed through construct-based rather than empirical criterion-keying methods, while the MMPI-2 scales were primarily developed through empirical criterion keying",
+      "The PAI has no validity scales and relies solely on clinical scale elevations",
+      "The MMPI-2 is shorter and requires less reading level than the PAI",
+      "The PAI cannot be used in forensic assessment contexts",
+    ],
+    correct: 0,
+    why: {
+      correct: "The PAI was constructed using a sequential construct validation approach with non-overlapping scales, in contrast to the MMPI's foundational empirical criterion-keying strategy where items were selected based on their ability to distinguish clinical groups regardless of face validity.",
+      distractor: "The PAI includes well-developed validity scales (including Inconsistency, Infrequency, Negative Impression, and Positive Impression scales) — claiming it lacks them is a factual error that appears on exams precisely because students sometimes confuse the two instruments.",
+    },
+  },
+
+  // ─── ETHICS (new: et-07 → et-10) ─────────────────────────────────
+  {
+    id: "et-07", domain: "ethics",
+    stem: "A psychologist is approached to conduct a child custody evaluation in a case where they previously provided individual therapy to one of the involved parents. Assuming no court order compels their involvement, what is the most ethically appropriate course of action?",
+    options: [
+      "Decline the forensic evaluation role, since the prior therapeutic relationship creates a dual relationship that compromises objectivity and the integrity of the evaluation",
+      "Accept the evaluation role provided the parent gives written consent",
+      "Accept only if the other parent also consents in writing",
+      "Accept the evaluation since prior clinical contact provides useful background information",
+    ],
+    correct: 0,
+    why: {
+      correct: "Performing a forensic evaluation on a former therapy client represents a paradigmatic dual-relationship problem in forensic ethics: the therapeutic alliance, confidential information, and advocacy posture of therapy are fundamentally at odds with the objectivity required of a forensic evaluator.",
+      distractor: "Written consent from any party doesn't resolve the structural conflict — the problem isn't about permission, it's about the incompatibility of the prior therapeutic role with the forensic evaluator role, which consent cannot undo.",
+    },
+  },
+  {
+    id: "et-08", domain: "ethics",
+    stem: "After completing a neuropsychological evaluation, a client requests a copy of the actual test booklets and response sheets used during testing. Under most ethical frameworks and relevant law, which consideration most directly governs the psychologist's response?",
+    options: [
+      "Test materials (booklets, stimuli, protocols) are distinguished from test data — psychologists have a duty to protect test materials from disclosure to preserve test security, even while client-authorized release of data may be required",
+      "All documents generated during an evaluation must be released to the client on request without exception",
+      "Test booklets must be released within 30 days of any written request regardless of context",
+      "Psychologists have no obligation to retain test materials after the evaluation is finalized",
+    ],
+    correct: 0,
+    why: {
+      correct: "The test data / test materials distinction is critical: test data (scores, responses, notes) are subject to client authorization for release, while test materials (copyrighted stimuli, scored booklets) carry a separate protection duty to maintain test integrity and prevent coaching.",
+      distractor: "Blanket release of all documents ignores the psychometric and ethical rationale for protecting test stimuli — unrestricted release would compromise the validity of those instruments for future examinees and violates copyright, independent of client rights.",
+    },
+  },
+  {
+    id: "et-09", domain: "ethics",
+    stem: "A psychologist employed by a corporation is asked by management to share the results of an employee's psychological assessment, which was conducted as part of a return-to-work evaluation. The psychologist had informed the employee only that the results would be 'used for employment purposes.' What is the primary ethical issue?",
+    options: [
+      "The informed consent process was inadequate — the employee should have been explicitly told who would receive the results, in what form, and how they would be used before consenting",
+      "Psychological testing in occupational settings is always prohibited",
+      "The corporation, as the employer, automatically holds privilege over all assessment data",
+      "Sharing results with management is acceptable provided the psychologist verbally explains the scores at the time of release",
+    ],
+    correct: 0,
+    why: {
+      correct: "Adequate informed consent for assessment requires specificity about who will access results and how they will be used — a vague statement that results will be 'used for employment purposes' falls short of the disclosure standard required to make consent genuinely informed.",
+      distractor: "Employer payment or engagement does not automatically grant the employer privilege over assessment data or override the psychologist's obligation to informed consent with the person being evaluated — this is a frequent misunderstanding in organizational contexts.",
+    },
+  },
+  {
+    id: "et-10", domain: "ethics",
+    stem: "A psychologist receives a subpoena for a client's therapy records and test data. The client has not provided authorization to release records and actively objects to the release. What is the most appropriate initial response?",
+    options: [
+      "Notify the client and consult with legal counsel before releasing anything, since a subpoena is not automatically equivalent to a court order compelling disclosure",
+      "Immediately release all records to comply with the legal document",
+      "Destroy the records to protect the client's confidentiality",
+      "Release only the test data but withhold all therapy notes regardless of the subpoena",
+    ],
+    correct: 0,
+    why: {
+      correct: "A subpoena is a legal request, not a court order — psychologists are generally advised to notify the client, seek a release or protective order, and consult legal counsel before producing privileged records, especially when the client objects.",
+      distractor: "Immediate automatic release conflates a subpoena with a court order; doing so without legal consultation can waive privilege unnecessarily and violates both ethical duty and the client's legal interests in many jurisdictions.",
+    },
+  },
+
+  // ─── CONSTRUCTION (new: co-05 → co-10) ───────────────────────────
+  {
+    id: "co-05", domain: "construction",
+    stem: "In Item Response Theory, the 'discrimination' parameter (a-parameter) in a two-parameter logistic model refers to:",
+    options: [
+      "How steeply the item characteristic curve rises at the item's difficulty level — a higher value means the item better distinguishes between examinees near that ability level",
+      "The proportion of examinees in the standardization sample who answered the item correctly",
+      "The probability of a correct response by someone with very low ability (pseudo-guessing)",
+      "The amount of measurement error associated with the item at all ability levels equally",
+    ],
+    correct: 0,
+    why: {
+      correct: "The a-parameter governs the slope of the item characteristic curve (ICC) at the inflection point — a steeper slope means the item sharply separates examinees just above and below the item's difficulty threshold, making it a better discriminator.",
+      distractor: "The proportion answering correctly is the classical p-value (CTT difficulty index), not an IRT parameter — a common conflation since both relate to item performance but are computed on entirely different measurement frameworks.",
+    },
+  },
+  {
+    id: "co-06", domain: "construction",
+    stem: "A test developer wants to assess whether a scale's items cluster into the same factors in a new demographic sample as they did in the original standardization sample. Which statistical procedure is most directly suited to this question?",
+    options: [
+      "Confirmatory factor analysis (CFA), which tests whether the pre-specified factor structure fits the new sample's data",
+      "Exploratory factor analysis (EFA), which discovers factor structures without prior specification",
+      "Item-total correlations, which estimate each item's relationship to the overall scale score",
+      "Cronbach's alpha, which estimates the internal consistency of the full scale",
+    ],
+    correct: 0,
+    why: {
+      correct: "CFA is the appropriate tool when you have a hypothesized structure to test — you're asking whether the existing factor solution holds in a new sample, which is a model-fit question CFA is designed to answer.",
+      distractor: "EFA would be correct if you were discovering the structure for the first time; using EFA to replicate an existing structure is methodologically inappropriate and overpowers the question, since EFA allows the data to define any solution.",
+    },
+  },
+  {
+    id: "co-07", domain: "construction",
+    stem: "Differential item functioning (DIF) analysis is used during test development primarily to:",
+    options: [
+      "Identify items that perform differently for demographic subgroups after controlling for overall ability level, which may indicate item bias",
+      "Estimate how much each item contributes to the test's total variance",
+      "Determine whether the test's norms need to be updated for currency",
+      "Assess whether the test's factor structure is unidimensional or multidimensional",
+    ],
+    correct: 0,
+    why: {
+      correct: "DIF analysis compares item performance across groups (e.g., gender, ethnicity) at the same ability level — if an item is harder for one group even among equally able examinees, that discrepancy signals potential bias warranting item review.",
+      distractor: "Item contributions to total variance (item-total correlations, loadings) are a separate psychometric question from DIF — DIF specifically targets group fairness at matched ability levels, not the item's overall psychometric strength.",
+    },
+  },
+  {
+    id: "co-08", domain: "construction",
+    stem: "Which of the following best describes the purpose of a test's standardization sample?",
+    options: [
+      "To provide a representative reference group against which individual scores can be compared to derive normative data such as percentiles and standard scores",
+      "To establish the test's internal consistency reliability before publication",
+      "To demonstrate that the test measures what it claims to measure",
+      "To determine the minimum sample size needed for clinical use of the test",
+    ],
+    correct: 0,
+    why: {
+      correct: "The standardization sample is the normative backbone of a norm-referenced test — the derived scores (percentiles, scaled scores, T-scores) only have meaning relative to how well the standardization sample represents the intended population.",
+      distractor: "Internal consistency is estimated during development but doesn't require a representative standardization sample specifically — it can be computed from any sample. The standardization sample's unique role is as the normative reference group for score interpretation.",
+    },
+  },
+  {
+    id: "co-09", domain: "construction",
+    stem: "A newly developed test of executive function is found to correlate .10 with IQ and .85 with a well-validated executive function battery. This pattern of correlations provides evidence of:",
+    options: [
+      "Convergent validity (high correlation with conceptually similar measures) and discriminant validity (low correlation with a theoretically distinct construct)",
+      "Criterion validity only, since both correlations involve external measures",
+      "Poor test-retest reliability, since the correlations are inconsistent with each other",
+      "Content validity, since the items appear to tap real-world executive demands",
+    ],
+    correct: 0,
+    why: {
+      correct: "Convergent and discriminant validity together constitute construct validity evidence — high correlation with a theoretically related measure (.85 with EF battery) and low correlation with a theoretically distinct measure (.10 with IQ) is the classic pattern supporting construct validity via the multitrait-multimethod logic.",
+      distractor: "Both relationships involve external measures, but 'criterion validity' refers specifically to predicting a designated criterion outcome, not to the theoretical pattern of highs and lows across conceptually distinct constructs that defines convergent/discriminant validity.",
+    },
+  },
+  {
+    id: "co-10", domain: "construction",
+    stem: "What is the primary rationale for including 'distractor analysis' as part of the item review process for a multiple-choice test?",
+    options: [
+      "To determine whether incorrect options are functioning as intended — attracting lower-ability examinees while being rejected by higher-ability ones — and to revise distractors that nobody selects",
+      "To estimate how long each item takes examinees to answer",
+      "To determine whether the item's reading level is appropriate for the target population",
+      "To compute the item's contribution to the test's total alpha coefficient",
+    ],
+    correct: 0,
+    why: {
+      correct: "A good distractor should be plausible enough to attract examinees with misconceptions but not so attractive that it pulls in high-ability examinees — if a distractor is chosen by essentially nobody, it isn't functioning and should be rewritten or replaced.",
+      distractor: "Alpha contribution (item-total correlation) is a separate statistic from distractor analysis — item-total correlation tells you whether getting the item right predicts the total score, while distractor analysis looks at the response pattern across all options.",
+    },
+  },
+
+  // ─── CASE APPLICATION (new: ca-06 → ca-10) ───────────────────────
+  {
+    id: "ca-06", domain: "case",
+    stem: "A clinician is asked to evaluate a 10-year-old with suspected reading difficulties. Initial cognitive testing reveals average Full Scale IQ with a notably depressed Processing Speed Index. Which additional assessment area is most critical to include?",
+    options: [
+      "Academic achievement testing with specific measures of phonological processing, reading fluency, and decoding to directly assess the suspected learning difficulty",
+      "A full personality inventory such as the MMPI-A",
+      "A structural brain imaging referral as the first step",
+      "A temperament measure only, since reading difficulties in children are primarily emotional in origin",
+    ],
+    correct: 0,
+    why: {
+      correct: "Suspected reading difficulties require direct assessment of reading-related academic skills — phonological processing, decoding, fluency, and comprehension — not inferred from IQ alone. Achievement batteries like the WJ-IV or WIAT-III paired with phonological measures are the appropriate next step.",
+      distractor: "A personality inventory is not the priority when the referral question is specifically academic and the cognitive profile already points toward a processing-based concern — personality data might be useful later, but it doesn't address the presenting question.",
+    },
+  },
+  {
+    id: "ca-07", domain: "case",
+    stem: "An examiner notices that during a cognitive evaluation, a client with a known history of anxiety appears significantly more impaired on timed tasks than on untimed ones. What is the most appropriate interpretive conclusion?",
+    options: [
+      "The timed-untimed discrepancy is clinically meaningful and suggests anxiety may be specifically impacting performance under time pressure, warranting documentation and consideration when interpreting Processing Speed results",
+      "The evaluation is invalid and should be fully discarded",
+      "Anxiety never affects cognitive test performance and should not be factored into interpretation",
+      "The discrepancy proves a specific learning disability in written expression",
+    ],
+    correct: 0,
+    why: {
+      correct: "Performance anxiety is well-documented to disproportionately affect speeded performance; a clinician who observes and documents this discrepancy is practicing competent assessment — the pattern should be reported and may influence recommendations about testing accommodations.",
+      distractor: "Discarding the evaluation entirely overcorrects — behavioral observations during testing are valid clinical data, and the examiner's role is to contextualize the performance pattern, not to invalidate it.",
+    },
+  },
+  {
+    id: "ca-08", domain: "case",
+    stem: "A veteran presents for evaluation following combat exposure, reporting intrusive memories, hypervigilance, nightmares, and emotional numbing. Before diagnosing PTSD, which assessment consideration is most important?",
+    options: [
+      "Using validated trauma-specific measures (e.g., PCL-5, CAPS-5) alongside a structured clinical interview, while ruling out medical causes, TBI, and considering the role of response bias in a compensation-seeking context if applicable",
+      "Administering only a general personality inventory such as the MMPI-2 and diagnosing based on scale elevations alone",
+      "Ruling out PTSD as a diagnosis because symptom self-report in veterans is always invalid due to secondary gain",
+      "Diagnosing based solely on the client's self-report narrative without formal assessment",
+    ],
+    correct: 0,
+    why: {
+      correct: "Best practice for trauma assessment involves validated trauma-specific instruments, structured interviews, and thorough differential diagnosis including TBI and medical causes, while acknowledging that compensation-seeking contexts require careful validity assessment — not assumed invalidity.",
+      distractor: "An MMPI-2 alone is insufficient for a PTSD diagnosis — while it contributes useful information about response style and general psychopathology, the MMPI-2 was not designed as a PTSD diagnostic instrument and lacks the specificity trauma-focused tools provide.",
+    },
+  },
+  {
+    id: "ca-09", domain: "case",
+    stem: "A school psychologist is evaluating a child referred for possible intellectual disability. Adaptive behavior assessment indicates functioning well below age expectations in communication, self-care, and social skills. IQ testing yields a Full Scale score of 68. What does this combination of findings most directly support?",
+    options: [
+      "Both the intellectual (IQ significantly below average) and adaptive functioning criteria for intellectual disability are met, satisfying the diagnostic requirement that both domains must be impaired, not IQ alone",
+      "The child should receive an autism spectrum disorder diagnosis rather than an intellectual disability diagnosis, since adaptive deficits are exclusively an ASD feature",
+      "The IQ score of 68 is alone sufficient to diagnose intellectual disability without adaptive behavior data",
+      "The low adaptive scores invalidate the IQ testing and require the entire battery to be repeated",
+    ],
+    correct: 0,
+    why: {
+      correct: "Current diagnostic criteria for intellectual disability (DSM-5, AAIDD) explicitly require both significantly below-average intellectual functioning AND adaptive behavior deficits — IQ alone is neither necessary nor sufficient, and the combination here satisfies both prongs of the diagnosis.",
+      distractor: "IQ alone being sufficient is the most historically persistent misconception in ID diagnosis — the field moved away from IQ-only criteria specifically because adaptive functioning is equally central to the construct and to intervention planning.",
+    },
+  },
+  {
+    id: "ca-10", domain: "case",
+    stem: "During a personality assessment, a client's MMPI-2-RF shows a markedly elevated VRIN-r (Variable Response Inconsistency) scale. What is the single most critical implication for the report?",
+    options: [
+      "The clinical and substantive scale results cannot be validly interpreted — the inconsistent responding suggests the client did not read items carefully or responded randomly, and this must be the primary conclusion reported",
+      "The elevated VRIN-r confirms severe psychopathology and warrants direct clinical action",
+      "VRIN-r elevation primarily indicates a defensive response style and under-reporting of symptoms",
+      "The profile can be interpreted normally provided at least half the validity scales are within normal limits",
+    ],
+    correct: 0,
+    why: {
+      correct: "VRIN-r measures true response inconsistency — answering similar item pairs in contradictory ways — which indicates random, careless, or confused responding. When VRIN-r is markedly elevated, the profile cannot support valid inferences about personality or psychopathology, and reporting that finding is the primary obligation.",
+      distractor: "Defensive under-reporting is what the K-r or L-r scales signal; VRIN-r is specifically about response consistency, not reporting direction — confusing these validity scales is exactly the kind of error EPPP items are constructed to catch.",
+    },
+  },
 ];
 
 // ---------------------------------------------------------------------
@@ -1242,6 +1520,1232 @@ const TEMPLATED_QUESTIONS = [
     why: {
       correct: "Low sensitivity drives false negatives (missed true cases) and low specificity drives false positives (incorrectly flagged non-cases) — matching the specific weak parameter to its corresponding error type is the core skill these items test.",
       distractor: "Swapping sensitivity and specificity's associated error types is the single most common mistake on items like this, which is exactly why the exam tests it with varied numbers rather than letting you memorize one fixed pairing.",
+    },
+  },
+
+  // ─── THEORY TEMPLATED (tpl-t-02 → tpl-t-10) ──────────────────────
+
+  // Cronbach's alpha interpretation — randomized alpha value + scale type
+  {
+    id: "tpl-t-02",
+    domain: "theory",
+    vars: () => {
+      const alpha = pick([0.61, 0.73, 0.78, 0.55, 0.68]);
+      const scale = pick(["a brief mood screener", "a personality subscale", "a symptom checklist", "a cognitive screening tool"]);
+      return { alpha, scale };
+    },
+    stem: (v) => `A researcher reports a Cronbach's alpha of ${v.alpha.toFixed(2)} for ${v.scale}. Which statement best characterizes this level of internal consistency for high-stakes individual assessment?`,
+    options: () => [
+      "This value is below the commonly accepted threshold (≥.80–.90) for individual-level decision-making, and the scale should be used with caution for that purpose",
+      "Any positive alpha is acceptable for all assessment purposes",
+      "Alpha above .50 is the recognized gold standard for clinical instruments",
+      "Internal consistency has no bearing on individual-level score interpretation",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "For instruments used to make decisions about individuals, reliability thresholds of .80–.90+ are typically cited; alphas in the .55–.78 range may be adequate for group research but are generally considered insufficient for individual clinical or diagnostic decisions.",
+      distractor: "Any positive alpha being acceptable conflates group-level and individual-level reliability standards — a tool can have adequate reliability for research while being too unreliable for the precision demands of individual assessment.",
+    },
+  },
+
+  // Base rate impact on positive predictive value
+  {
+    id: "tpl-t-03",
+    domain: "theory",
+    vars: () => {
+      const disorder = pick(["a rare neurological condition", "a low-prevalence personality disorder", "a rare genetic syndrome", "an uncommon anxiety disorder"]);
+      const rate = pick(["1%", "2%", "3%", "0.5%"]);
+      return { disorder, rate };
+    },
+    stem: (v) => `A diagnostic test for ${v.disorder} has excellent sensitivity (.95) and specificity (.90), but the base rate of the condition in the general population is only ${v.rate}. What is the main practical implication for a positive test result in a general screening context?`,
+    options: () => [
+      "The positive predictive value will be relatively low — most positive results will be false positives — because the condition is so rare that even a specific test generates more false positives than true positives at this base rate",
+      "High sensitivity and specificity guarantee that positive results are always true positives regardless of base rate",
+      "Base rate is irrelevant when both sensitivity and specificity exceed .90",
+      "The test should be considered perfectly diagnostic in any population regardless of base rate",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Positive predictive value (PPV) is heavily influenced by base rate — at very low prevalences, even highly specific tests produce more false positives than true positives among all positives, a counter-intuitive but critical psychometric concept tested repeatedly on licensing exams.",
+      distractor: "High sensitivity and specificity define the test's intrinsic properties in a fixed population but do not determine PPV independently of prevalence — Bayes' theorem governs the relationship, and base rate is an indispensable input.",
+    },
+  },
+
+  // Regression to the mean — randomized extreme score scenario
+  {
+    id: "tpl-t-04",
+    domain: "theory",
+    vars: () => {
+      const score = pick([148, 145, 52, 55, 150]);
+      const direction = score > 100 ? "very high" : "very low";
+      const predicted = score > 100 ? "somewhat lower" : "somewhat higher";
+      return { score, direction, predicted };
+    },
+    stem: (v) => `A child obtains a ${v.direction} IQ score of ${v.score} on initial testing. Upon retesting several months later under identical conditions, the score is most likely to be:`,
+    options: (v) => [
+      `${v.predicted} than ${v.score}, due to regression toward the population mean`,
+      `Identical to ${v.score}, since IQ is a fixed trait that does not fluctuate`,
+      `Even more extreme than ${v.score}, since extreme initial scores predict more extreme re-scores`,
+      `Uninterpretable on retest due to practice effects invalidating the result entirely`,
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Regression to the mean is a statistical inevitability for extreme scorers — part of any extreme score reflects measurement error in the extreme direction, and on retest that error is not systematically replicated, pulling the observed score toward the mean.",
+      distractor: "IQ is not perfectly fixed (hence test-retest reliability is never 1.0), and extreme scores specifically are subject to regression effects — assuming scores must stay constant mistakes a theoretical true score for the observed score.",
+    },
+  },
+
+  // Interrater reliability coefficient threshold — randomized context
+  {
+    id: "tpl-t-05",
+    domain: "theory",
+    vars: () => {
+      const context = pick([
+        { use: "a structured behavioral observation coding system", r: pick([0.65, 0.72, 0.58]) },
+        { use: "a projective scoring scheme for clinical diagnosis", r: pick([0.55, 0.62, 0.70]) },
+        { use: "a forensic risk assessment tool", r: pick([0.68, 0.74, 0.60]) },
+      ]);
+      return context;
+    },
+    stem: (v) => `Two independent raters using ${v.use} achieve an interrater reliability coefficient of ${v.r.toFixed(2)}. For high-stakes individual decision-making, this level of reliability is best characterized as:`,
+    options: () => [
+      "Questionable — below the typically recommended .80 threshold for high-stakes individual use, suggesting additional rater training or protocol refinement is warranted",
+      "Excellent and sufficient for any clinical or forensic purpose",
+      "Acceptable only if the population base rate is below 10%",
+      "Irrelevant since interrater reliability does not affect score interpretation",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "For instruments used in high-stakes decisions (diagnosis, forensic opinions, clinical placement), interrater reliability below .80 is generally considered problematic — scoring inconsistency at that level introduces unacceptable decision-making variance.",
+      distractor: "No level of base rate adjusts the acceptable threshold for rater agreement — reliability and base rate are independent psychometric properties, and conflating them is a conceptual error.",
+    },
+  },
+
+  // True score vs observed score — randomized SEM
+  {
+    id: "tpl-t-06",
+    domain: "theory",
+    vars: () => {
+      const sem = pick([3, 4, 5, 6]);
+      const score = pick([95, 105, 88, 112, 78, 122]);
+      const lo = score - (sem * 1.96).toFixed(0) * 1;
+      const hi = score + (sem * 1.96).toFixed(0) * 1;
+      return { sem, score, lo: Math.round(lo), hi: Math.round(hi) };
+    },
+    stem: (v) => `A cognitive test has an SEM of ${v.sem} points. A client obtains a score of ${v.score}. Which statement about this score is most accurate?`,
+    options: (v) => [
+      `The client's true score is estimated to fall within a band around ${v.score}, with the width of that band determined by the SEM and the confidence level selected`,
+      `The score of ${v.score} is the client's exact true score with no error`,
+      `An SEM of ${v.sem} means the test has ${v.sem}% error and should not be used clinically`,
+      `The client's true score is exactly the population mean, since the SEM corrects all observed scores to the mean`,
+    ],
+    correct: () => 0,
+    why: {
+      correct: "The SEM is used to construct a confidence interval around the obtained score, expressing the range within which the true score likely falls — it quantifies uncertainty without eliminating it or correcting the score to the mean.",
+      distractor: "SEM as a percentage of error conflates SEM with a percentage metric; SEM is expressed in the same units as the test scores and is used to build confidence bands, not to express a percentage of total error.",
+    },
+  },
+
+  // Construct validity — randomized method
+  {
+    id: "tpl-t-07",
+    domain: "theory",
+    vars: () => {
+      const method = pick([
+        { name: "known-groups validity", desc: "comparing scores between groups known to differ on the construct" },
+        { name: "convergent validity", desc: "correlating with theoretically related measures" },
+        { name: "discriminant validity", desc: "demonstrating low correlations with theoretically unrelated constructs" },
+        { name: "factorial validity", desc: "factor-analyzing the item pool to confirm the theorized structure" },
+      ]);
+      return method;
+    },
+    stem: (v) => `A researcher establishes construct validity for a new resilience scale by ${v.desc}. This specific approach is known as:`,
+    options: (v) => {
+      const all = ["known-groups validity", "convergent validity", "discriminant validity", "factorial validity"];
+      const correct = v.name;
+      const rest = all.filter(x => x !== correct);
+      return [correct, ...rest];
+    },
+    correct: () => 0,
+    why: {
+      correct: "Each approach to construct validity evidence targets a different aspect of the construct's nomological network — knowing which method maps to which design is foundational test theory knowledge frequently tested on the EPPP.",
+      distractor: "These four approaches are often conflated because they all serve construct validity — the key is recognizing that each is defined by its specific design (group comparison, correlation with related measures, low correlation with unrelated measures, or factor structure confirmation).",
+    },
+  },
+
+  // Norm currency — randomized years
+  {
+    id: "tpl-t-08",
+    domain: "theory",
+    vars: () => {
+      const years = pick([15, 18, 22, 28, 30]);
+      const test = pick(["an intelligence battery", "a cognitive screening tool", "an academic achievement battery", "a neuropsychological processing speed measure"]);
+      return { years, test };
+    },
+    stem: (v) => `A psychologist is considering using ${v.test} whose normative sample was collected ${v.years} years ago. What is the primary psychometric concern with this practice?`,
+    options: () => [
+      "Normative drift — population performance on many cognitive and achievement measures shifts over time, so outdated norms may misrepresent a current examinee's relative standing",
+      "Older norms are always more conservative and therefore safer to use than newer ones",
+      "Normative age is irrelevant as long as the test's internal consistency remains above .85",
+      "Only tests older than 50 years require normative updates",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Secular trends in test performance (famously documented for IQ via the Flynn effect) mean that population means shift over time; norms that are many years old may cause systematic misclassification of contemporary examinees.",
+      distractor: "Reliability and norm currency are independent properties — an instrument can retain strong internal consistency while its normative comparisons become obsolete due to population-level performance changes over time.",
+    },
+  },
+
+  // Ecological validity — randomized setting
+  {
+    id: "tpl-t-09",
+    domain: "theory",
+    vars: () => {
+      const setting = pick(["a structured testing room", "a clinical laboratory", "a standardized lab environment", "a controlled hospital examination suite"]);
+      const outcome = pick(["daily living skills", "occupational functioning", "academic performance in a real classroom", "everyday memory in naturalistic settings"]);
+      return { setting, outcome };
+    },
+    stem: (v) => `A neuropsychologist administers a comprehensive battery in ${v.setting} but notes the client's family reports dramatically worse ${v.outcome} at home. This discrepancy primarily illustrates a concern about:`,
+    options: () => [
+      "Ecological validity — performance in controlled testing conditions may not generalize to real-world functioning, and assessment findings should be interpreted in light of functional reports",
+      "The test's inter-rater reliability",
+      "Practice effects from previous testing",
+      "The test's internal consistency coefficient",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Ecological validity refers to the degree to which test performance predicts real-world functioning — a persistent challenge in neuropsychological assessment, where structured tasks may overestimate or underestimate a client's functional capacity in natural environments.",
+      distractor: "Inter-rater reliability concerns consistency between scorers on the same administration, not the relationship between lab performance and real-world function — these are entirely different validity questions.",
+    },
+  },
+
+  // Type I vs Type II error — randomized cutoff direction
+  {
+    id: "tpl-t-10",
+    domain: "theory",
+    vars: () => {
+      const direction = pick([
+        { action: "lowers", result: "more false positives and fewer false negatives", error: "Type I errors increase (more people incorrectly identified as impaired)" },
+        { action: "raises", result: "more false negatives and fewer false positives", error: "Type II errors increase (more impaired people are missed)" },
+      ]);
+      return direction;
+    },
+    stem: (v) => `A clinician ${v.action} the cutoff score on a cognitive screening test (e.g., making the threshold for 'impairment' easier to meet). What is the primary consequence for diagnostic accuracy?`,
+    options: (v) => [
+      `${v.error}`,
+      "Both sensitivity and specificity increase simultaneously",
+      "The test's internal consistency is directly affected",
+      "Reliability coefficients must be recalculated when cutoffs change",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Sensitivity and specificity exist in a trade-off — lowering a cutoff (making it easier to screen positive) increases sensitivity and false positives (Type I errors); raising it increases specificity and false negatives (Type II errors). There is no free lunch.",
+      distractor: "Sensitivity and specificity cannot both increase when a single cutoff moves in one direction — they are inversely linked at any given threshold, which is the entire reason ROC analysis examines the full range of possible cutoffs.",
+    },
+  },
+
+  // ─── INSTRUMENTS TEMPLATED (tpl-i-02 → tpl-i-10) ─────────────────
+
+  // WAIS index score pattern — randomized index discrepancy
+  {
+    id: "tpl-i-02",
+    domain: "instruments",
+    vars: () => {
+      const patterns = [
+        { high: "Verbal Comprehension", low: "Working Memory", implication: "possible working memory or attention difficulties despite strong verbal knowledge base" },
+        { high: "Perceptual Reasoning", low: "Verbal Comprehension", implication: "possible language-based learning difficulty or linguistic background differences" },
+        { high: "Working Memory", low: "Processing Speed", implication: "possible motor speed or visual scanning difficulty rather than capacity limitations" },
+        { high: "Verbal Comprehension", low: "Processing Speed", implication: "a common pattern in gifted individuals with processing speed weaknesses or anxiety" },
+      ];
+      return pick(patterns);
+    },
+    stem: (v) => `On the WAIS, a client shows a significantly higher ${v.high} Index compared to a notably lower ${v.low} Index. All other indices are in the average range. The most accurate interpretive statement is:`,
+    options: (v) => [
+      `This discrepancy warrants investigation and may reflect ${v.implication} — base rate data should guide whether the discrepancy is statistically and clinically unusual`,
+      "Any index discrepancy automatically indicates a specific learning disability",
+      "The Full Scale IQ should not be reported when any index discrepancy is present",
+      "Index discrepancies on the WAIS have no clinical meaning and should not be discussed",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Index discrepancies must be evaluated against base rate tables before drawing diagnostic conclusions — the first step is determining how commonly such a discrepancy appears in the normative sample, then integrating that with the referral history.",
+      distractor: "Discrepancies do not automatically indicate any specific diagnosis; the error is over-pathologizing what may be a statistically common variation in cognitive profiles without base rate context.",
+    },
+  },
+
+  // MMPI-2 scale elevation — randomized clinical scale
+  {
+    id: "tpl-i-03",
+    domain: "instruments",
+    vars: () => {
+      const scale = pick([
+        { name: "Scale 2 (Depression)", elevation: "T ≥ 65", meaning: "significant depressive symptoms including dysphoria, low energy, pessimism, and possible hopelessness" },
+        { name: "Scale 4 (Psychopathic Deviate)", elevation: "T ≥ 65", meaning: "social nonconformity, family conflict, authority problems, and impulsive behavior tendencies" },
+        { name: "Scale 6 (Paranoia)", elevation: "T ≥ 65", meaning: "suspiciousness, interpersonal sensitivity, and possibly ideas of reference in very high elevations" },
+        { name: "Scale 8 (Schizophrenia)", elevation: "T ≥ 65", meaning: "unusual thinking, social alienation, confusion, and in high elevations possible psychotic features" },
+      ]);
+      return scale;
+    },
+    stem: (v) => `A client's MMPI-2 profile shows an isolated elevation on ${v.name} (${v.elevation}), with all other clinical scales within normal limits. This pattern most directly suggests:`,
+    options: (v) => [
+      `${v.meaning} — though profile interpretation always integrates validity scale data and full clinical context rather than interpreting a single scale in isolation`,
+      "The profile is automatically invalid and should be discarded",
+      "The client has definitively met DSM criteria for a specific diagnosis based on this single scale elevation",
+      "Single-scale MMPI-2 elevations are uninterpretable and should always be ignored",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Individual MMPI-2 scale elevations carry established empirical correlates, but competent interpretation always considers the full profile, validity indicators, and clinical context — no single scale elevation is diagnostic by itself.",
+      distractor: "Single-scale elevations are interpretable and empirically meaningful; dismissing them entirely overstates the complexity of profile interpretation, while over-relying on them to make DSM diagnoses understates it.",
+    },
+  },
+
+  // Neuropsych battery domain — randomized deficit area
+  {
+    id: "tpl-i-04",
+    domain: "instruments",
+    vars: () => {
+      const domain = pick([
+        { area: "verbal learning and memory", tests: "tests like the CVLT-3 or HVLT-R", pattern: "impaired immediate and delayed free recall with relatively intact recognition" },
+        { area: "attention and working memory", tests: "measures like Digit Span, CPT-3, and the PASAT", pattern: "impaired sustained attention with intact simple reaction time" },
+        { area: "language and naming", tests: "measures like the Boston Naming Test and verbal fluency tasks", pattern: "significant word-finding difficulty with intact repetition" },
+        { area: "visuospatial construction", tests: "measures like the Rey-Osterrieth Complex Figure and Block Design", pattern: "impaired reproduction of geometric designs with intact verbal output" },
+      ]);
+      return domain;
+    },
+    stem: (v) => `In a neuropsychological evaluation, a patient shows a specific deficit in ${v.area}, characterized by ${v.pattern}. Which set of instruments most directly targets this domain for further characterization?`,
+    options: (v) => [
+      `${v.tests} — instruments designed to specifically measure ${v.area} and provide normative comparison for this function`,
+      "A personality inventory such as the MMPI-2, since personality always underlies cognitive patterns",
+      "A general intelligence battery only, since the FSIQ subsumes all cognitive domains",
+      "No further testing is needed if the FSIQ falls in the average range",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Domain-specific neuropsychological instruments provide the sensitivity and normative coverage needed to characterize focal deficits — a general IQ battery may not include enough items in any one domain to sensitively identify or quantify the specific impairment.",
+      distractor: "Average FSIQ does not rule out focal domain deficits — by definition, neuropsychological assessment commonly finds domain-specific weaknesses that are masked by average overall ability scores.",
+    },
+  },
+
+  // Validity scale interpretation — randomized direction
+  {
+    id: "tpl-i-05",
+    domain: "instruments",
+    vars: () => {
+      const scale = pick([
+        { name: "K scale (MMPI-2)", direction: "elevated (T > 70)", meaning: "a defensive, self-favorable response style that may suppress clinical scale elevations" },
+        { name: "FBS (Fake Bad Scale, MMPI-2)", direction: "markedly elevated (T > 80)", meaning: "over-reporting of somatic and cognitive symptoms, particularly relevant in personal injury contexts" },
+        { name: "L scale (MMPI-2)", direction: "elevated (T > 70)", meaning: "a naive defensiveness — denying minor faults most people would acknowledge" },
+        { name: "F scale (MMPI-2)", direction: "markedly elevated (T > 90)", meaning: "severe over-reporting — either genuine severe psychopathology or exaggerated symptom presentation" },
+      ]);
+      return scale;
+    },
+    stem: (v) => `A client's MMPI-2 shows a ${v.direction} ${v.name}. What does this pattern most directly indicate about the protocol's interpretive validity?`,
+    options: (v) => [
+      `This validity scale pattern suggests ${v.meaning} — clinical scale interpretation must be qualified accordingly`,
+      "Validity scale elevations in any direction confirm a severe psychiatric diagnosis",
+      "This pattern means the test was administered incorrectly and must be readministered",
+      "Validity scales on the MMPI-2 have no established empirical meaning",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "MMPI-2 validity scales are empirically developed indicators of response style; each has specific interpretive correlates that must be considered before clinical scales can be validly interpreted — validity scales are the gatekeepers of profile interpretability.",
+      distractor: "Validity scale elevations reflect response style, not diagnosis — a markedly elevated F might reflect genuine psychosis or over-reporting, not a specific diagnosis, and it certainly doesn't indicate administration error.",
+    },
+  },
+
+  // IQ battery subtest — randomized subtest
+  {
+    id: "tpl-i-06",
+    domain: "instruments",
+    vars: () => {
+      const subtest = pick([
+        { name: "Similarities (WAIS/WISC)", index: "Verbal Comprehension", ability: "abstract verbal reasoning and concept formation" },
+        { name: "Coding (WAIS/WISC)", index: "Processing Speed", ability: "psychomotor speed, attention, and symbol-number association learning" },
+        { name: "Digit Span (WAIS/WISC)", index: "Working Memory", ability: "auditory attention, short-term memory, and mental manipulation (digits backward/sequencing)" },
+        { name: "Block Design (WAIS/WISC)", index: "Perceptual Reasoning / Visual Spatial", ability: "visuospatial analysis, synthesis, and nonverbal reasoning" },
+      ]);
+      return subtest;
+    },
+    stem: (v) => `The ${v.name} subtest on the Wechsler scales primarily contributes to which composite index, and what cognitive ability does it most directly assess?`,
+    options: (v) => [
+      `${v.index} — it measures ${v.ability}`,
+      "Full Scale IQ only — individual subtests do not load on specific indices",
+      "Processing Speed in all cases, since all timed subtests measure the same ability",
+      "Verbal Comprehension regardless of content, since all verbal responses reflect language ability",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Each Wechsler subtest was assigned to a specific index based on factor-analytic evidence of which ability it most purely measures — knowing the subtest-to-index mapping and the underlying cognitive demands is foundational for competent Wechsler interpretation.",
+      distractor: "Not all timed subtests load on Processing Speed — timing is used to motivate performance in some subtests that load on other indices (e.g., Block Design uses bonus points for speed but loads on the visual-spatial / perceptual reasoning index).",
+    },
+  },
+
+  // Projective technique critique — randomized instrument
+  {
+    id: "tpl-i-07",
+    domain: "instruments",
+    vars: () => {
+      const proj = pick([
+        { name: "Thematic Apperception Test (TAT)", issue: "limited normative data and variable scoring systems with inconsistent reliability" },
+        { name: "House-Tree-Person (HTP) drawing test", issue: "limited empirical validity evidence for diagnostic sign interpretation" },
+        { name: "Draw-A-Person test", issue: "poor predictive validity for specific psychopathology when used alone" },
+        { name: "Sentence Completion tests", issue: "variable scoring reliability and limited normative standardization across forms" },
+      ]);
+      return proj;
+    },
+    stem: (v) => `A major psychometric critique of the ${v.name} is that it demonstrates ${v.issue}. What is the most appropriate clinical implication of this limitation?`,
+    options: () => [
+      "Projective techniques like this should not be used as the sole basis for diagnosis or major clinical decisions — they may serve a hypothesis-generating function when integrated with other validated measures",
+      "Projective techniques have been proven invalid and should never be used under any circumstances",
+      "The psychometric critique is irrelevant since projective techniques operate outside scientific standards by design",
+      "Any clinician with training in projective techniques can make diagnostic determinations from them regardless of reliability or validity evidence",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "The field's position is nuanced: projective techniques are not categorically prohibited, but their psychometric limitations mean they cannot support major clinical decisions alone — they function best as hypothesis generators within a multimethod battery.",
+      distractor: "Complete prohibition is an overstated position not supported by major professional guidelines; the issue is appropriate use and awareness of limitations, not elimination from practice entirely.",
+    },
+  },
+
+  // Symptom validity testing — randomized context
+  {
+    id: "tpl-i-08",
+    domain: "instruments",
+    vars: () => {
+      const context = pick([
+        { setting: "a disability evaluation", test: "the Test of Memory Malingering (TOMM)", concern: "effortful responding and possible symptom exaggeration" },
+        { setting: "a personal injury neuropsychological assessment", test: "the Word Memory Test (WMT)", concern: "performance validity in a litigation context" },
+        { setting: "a forensic cognitive evaluation for competency", test: "the Medical Symptom Validity Test (MSVT)", concern: "the validity of reported memory deficits" },
+      ]);
+      return context;
+    },
+    stem: (v) => `A neuropsychologist includes ${v.test} in ${v.setting} to assess ${v.concern}. This category of instrument is known as a:`,
+    options: () => [
+      "Performance validity test (PVT) or symptom validity test (SVT) — designed to assess whether cognitive test performance reflects genuine ability or is affected by suboptimal effort or intentional underperformance",
+      "Intelligence test adapted for forensic use",
+      "Personality inventory with embedded lie scales",
+      "Achievement test measuring academic skills under timed conditions",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Performance validity tests (PVTs) are specifically designed to detect suboptimal effort — they typically present tasks that should be easy for anyone with genuine memory impairment but produce below-chance performance when someone is intentionally performing poorly.",
+      distractor: "PVTs are a distinct category from personality validity scales (like MMPI-2 F, L, K) — while both assess response validity, PVTs measure cognitive test performance validity through effort-sensitive paradigms, not self-report response style.",
+    },
+  },
+
+  // Adaptive behavior measure — randomized scale
+  {
+    id: "tpl-i-09",
+    domain: "instruments",
+    vars: () => {
+      const scale = pick([
+        { name: "Vineland Adaptive Behavior Scales (Vineland-3)", domains: "communication, daily living skills, socialization, and motor skills", format: "structured interview with a knowledgeable informant" },
+        { name: "Adaptive Behavior Assessment System (ABAS-3)", domains: "conceptual, social, and practical adaptive skill areas", format: "rating scale completed by parent, teacher, or self" },
+        { name: "Scales of Independent Behavior–Revised (SIB-R)", domains: "motor, social interaction, communication, and personal living skills", format: "structured interview yielding broad and narrow ability scores" },
+      ]);
+      return scale;
+    },
+    stem: (v) => `The ${v.name} assesses ${v.domains} via ${v.format}. For which diagnostic question is this type of instrument most essential?`,
+    options: () => [
+      "Diagnosing intellectual disability, autism spectrum disorder, or any condition requiring documentation of adaptive functioning deficits alongside cognitive data",
+      "Assessing personality structure and psychodynamic conflict",
+      "Measuring academic achievement in standardized educational settings",
+      "Evaluating risk for violence or antisocial behavior",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Adaptive behavior measures are essential when diagnostic criteria require documentation of adaptive deficits — both intellectual disability and ASD require adaptive functioning data, and in ID specifically, adaptive behavior impairment must be demonstrated alongside below-average IQ.",
+      distractor: "Adaptive behavior scales are not personality instruments and do not assess intrapsychic dynamics — they measure practical, social, and conceptual skills in everyday life contexts.",
+    },
+  },
+
+  // Rating scale vs structured interview distinction
+  {
+    id: "tpl-i-10",
+    domain: "instruments",
+    vars: () => {
+      const pair = pick([
+        { rating: "Child Behavior Checklist (CBCL)", interview: "Kiddie Schedule for Affective Disorders and Schizophrenia (K-SADS)", construct: "child and adolescent psychopathology" },
+        { rating: "GAD-7", interview: "SCID anxiety module", construct: "anxiety disorders" },
+        { rating: "PHQ-9", interview: "MINI International Neuropsychiatric Interview", construct: "depressive disorders" },
+        { rating: "PCL-5", interview: "CAPS-5", construct: "PTSD symptom severity and diagnosis" },
+      ]);
+      return pair;
+    },
+    stem: (v) => `When assessing ${v.construct}, a clinician must decide between the ${v.rating} and the ${v.interview}. What is the most important distinction guiding this choice?`,
+    options: (v) => [
+      `The ${v.rating} is a dimensional rating scale providing severity scores useful for screening and tracking, while the ${v.interview} is a structured diagnostic interview designed to establish formal diagnoses through criterion-by-criterion evaluation`,
+      "Rating scales and structured interviews are interchangeable and can always substitute for each other",
+      "Structured interviews are shorter and more efficient than rating scales in all clinical contexts",
+      "Rating scales always outperform structured interviews for diagnostic accuracy",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Rating scales and structured interviews serve complementary but distinct functions — rating scales efficiently quantify symptom severity and track change, while structured interviews systematically operationalize diagnostic criteria and support formal diagnostic conclusions.",
+      distractor: "They are not interchangeable — using a rating scale cutoff as a formal diagnosis substitutes a screening tool for a diagnostic procedure, which conflates measurement purpose and inflates diagnostic error rates.",
+    },
+  },
+
+  // ─── ETHICS TEMPLATED (tpl-e-02 → tpl-e-10) ──────────────────────
+
+  // Mandated reporting — randomized disclosure scenario
+  {
+    id: "tpl-e-02",
+    domain: "ethics",
+    vars: () => {
+      const scenario = pick([
+        { who: "an adult therapy client", discloses: "that they are currently abusing their 8-year-old child", obligation: "report immediately to child protective services regardless of therapeutic relationship" },
+        { who: "a client in individual therapy", discloses: "witnessing ongoing neglect of an elderly neighbor who is dependent and cannot care for themselves", obligation: "consider adult protective services reporting requirements in the applicable jurisdiction" },
+        { who: "a child client", discloses: "ongoing physical abuse by a caregiver", obligation: "report immediately as a mandated reporter regardless of parental consent for treatment" },
+      ]);
+      return scenario;
+    },
+    stem: (v) => `During a session, ${v.who} ${v.discloses}. The psychologist's primary ethical and legal obligation is to:`,
+    options: (v) => [
+      `${v.obligation} — mandated reporting laws supersede confidentiality and therapeutic relationship considerations`,
+      "Maintain confidentiality in all cases and never disclose without written client consent",
+      "Discuss the disclosure only in supervision without taking any external action",
+      "Wait until the client provides more details before taking any action",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Mandated reporting is one of the clearest exceptions to confidentiality across jurisdictions — suspected abuse or neglect of vulnerable populations (children, dependent adults) triggers a legal duty to report that overrides client confidentiality and therapeutic considerations.",
+      distractor: "Confidentiality is not absolute; mandated reporting duties are a well-established statutory exception that psychologists must understand and fulfill promptly rather than subordinating to the therapeutic relationship.",
+    },
+  },
+
+  // Competence boundaries — randomized specialty area
+  {
+    id: "tpl-e-03",
+    domain: "ethics",
+    vars: () => {
+      const area = pick([
+        { specialty: "forensic neuropsychological assessment", gap: "no formal training in neuropsychological assessment or forensic evaluation" },
+        { specialty: "pediatric psychological assessment", gap: "training and experience exclusively in adult populations" },
+        { specialty: "culturally adapted assessment with Indigenous populations", gap: "no training in multicultural assessment or knowledge of Indigenous cultural contexts" },
+        { specialty: "geriatric assessment for neurocognitive disorders", gap: "training limited to child and adolescent populations" },
+      ]);
+      return area;
+    },
+    stem: (v) => `A psychologist is asked to conduct ${v.specialty} but has ${v.gap}. The most ethically appropriate response is:`,
+    options: () => [
+      "Decline the referral or obtain appropriate supervision/consultation and additional training before accepting, since practicing outside competence boundaries is a primary ethical violation",
+      "Accept the case since all psychological assessment uses the same fundamental skills",
+      "Accept the case and learn the necessary skills from reading alone during the evaluation",
+      "Accept only if the client signs a waiver acknowledging the psychologist's limited training in this area",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Competence is domain-specific — general psychological training does not confer competence in specialized assessment areas. Accepting referrals beyond one's competence without supervision or training violates a core ethical principle across all major codes.",
+      distractor: "A waiver from the client does not resolve the competence problem — the ethical obligation is to the standard of practice, not merely to disclosure; a client cannot consent away the right to competent care.",
+    },
+  },
+
+  // Third-party observer in assessment — randomized requester
+  {
+    id: "tpl-e-04",
+    domain: "ethics",
+    vars: () => {
+      const requester = pick([
+        { who: "the client's attorney", context: "a forensic disability evaluation" },
+        { who: "a parent", context: "a pediatric assessment of their child" },
+        { who: "opposing counsel", context: "a custody evaluation" },
+        { who: "an insurance representative", context: "a vocational rehabilitation evaluation" },
+      ]);
+      return requester;
+    },
+    stem: (v) => `In ${v.context}, ${v.who} requests to be present during the psychological testing session. What is the primary assessment concern with this request?`,
+    options: () => [
+      "Third-party presence during standardized testing can invalidate the evaluation by altering the examinee's behavior, compromising standardized administration conditions, and potentially coaching or distracting the examinee",
+      "Third-party observers should always be permitted since transparency is a paramount ethical value",
+      "The concern is exclusively a legal one, not a psychometric one, so it is outside the psychologist's purview",
+      "Only observers from the same profession as the psychologist create standardization concerns",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "The psychometric and ethical concerns about third-party observers are well-documented: observer effects alter examinee behavior, compromise standardized conditions, and can produce results that don't reflect the examinee's true abilities — the validity of the evaluation is at stake.",
+      distractor: "Framing it as purely a legal issue misses the core psychometric problem; even if a court permits an observer, the clinician has an obligation to document and qualify findings that may have been affected by the observer's presence.",
+    },
+  },
+
+  // Barnum effect / feedback ethics — randomized feedback type
+  {
+    id: "tpl-e-05",
+    domain: "ethics",
+    vars: () => {
+      const type = pick([
+        { report: "automated computer-generated narrative", concern: "generic Barnum-effect statements that would apply to almost anyone, without individualized integration" },
+        { report: "feedback based solely on one projective test", concern: "overstated certainty about personality dynamics without adequate psychometric support" },
+        { report: "an assessment report written without the psychologist having reviewed the raw data", concern: "secondhand interpretation without direct examination of the data source" },
+      ]);
+      return type;
+    },
+    stem: (v) => `A psychologist shares an ${v.report} with a client, which includes ${v.concern}. The primary ethical issue here is:`,
+    options: () => [
+      "Failing to provide accurate, individualized, and empirically grounded feedback — psychological assessment reports and feedback must reflect the specific data from this individual, not generic or unsubstantiated characterizations",
+      "Using any assessment report format other than a structured clinical interview summary",
+      "Providing feedback directly to the client rather than only to referral sources",
+      "Including any personality information in a report about cognitive functioning",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Psychological reports and feedback carry significant weight in clients' lives and must be individually grounded in actual assessment data — generic statements, unsubstantiated interpretations, or secondhand interpretations violate both accuracy standards and the trust clients place in assessment results.",
+      distractor: "Providing feedback directly to clients is generally supported in therapeutic assessment models — the ethical issue isn't the direction of communication but the accuracy and individualization of what is communicated.",
+    },
+  },
+
+  // Multiple relationships in assessment — randomized relationship type
+  {
+    id: "tpl-e-06",
+    domain: "ethics",
+    vars: () => {
+      const rel = pick([
+        { relationship: "former romantic partner", context: "an independent psychological evaluation for disability" },
+        { relationship: "close personal friend", context: "a child custody evaluation" },
+        { relationship: "current supervisee", context: "a fitness-for-duty evaluation" },
+        { relationship: "family member", context: "a forensic risk assessment" },
+      ]);
+      return rel;
+    },
+    stem: (v) => `A psychologist is asked to conduct ${v.context} on their ${v.relationship}. What is the overriding ethical concern?`,
+    options: () => [
+      "The preexisting personal relationship constitutes a multiple relationship that compromises the objectivity, impartiality, and professional boundaries essential to a valid assessment — the referral should be declined",
+      "Multiple relationships are only a concern in therapy, not in assessment contexts",
+      "The evaluation is acceptable if both parties sign an informed consent acknowledging the relationship",
+      "Multiple relationships in assessment are acceptable when the evaluator believes they can remain objective",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Assessment contexts carry the same dual-relationship prohibitions as therapy — an evaluator who has a personal relationship with the person being assessed cannot provide the independent, objective perspective that assessment requires, regardless of self-perceived objectivity.",
+      distractor: "Signed acknowledgment of the relationship does not neutralize the objectivity problem — the issue is structural, not just one of disclosure, and subjective confidence in one's own objectivity is precisely what multiple relationships undermine.",
+    },
+  },
+
+  // Cultural and linguistic test adaptation ethics
+  {
+    id: "tpl-e-07",
+    domain: "ethics",
+    vars: () => {
+      const context = pick([
+        { population: "a Spanish-speaking immigrant client", action: "translating test items verbatim through a bilingual staff member during administration" },
+        { population: "a Deaf client who uses American Sign Language", action: "reading test instructions aloud without an ASL interpreter" },
+        { population: "an Indigenous client from a community with limited formal schooling", action: "comparing scores to a predominantly White, urban normative sample" },
+        { population: "a refugee client with limited English literacy", action: "administering a reading-heavy self-report in English without any adaptation" },
+      ]);
+      return context;
+    },
+    stem: (v) => `A psychologist assesses ${v.population} by ${v.action}. The primary ethical concern is:`,
+    options: () => [
+      "The assessment departs from standardized procedures and uses a normative comparison inappropriate for this individual, threatening the validity of conclusions and the fairness of the evaluation",
+      "The psychologist should not assess anyone from a minority background without a co-therapist present",
+      "Cultural concerns only apply to personality assessment, not cognitive or achievement testing",
+      "As long as the client completed the assessment, results can be reported and interpreted normally",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Non-standardized administration modifications and inappropriate normative comparisons fundamentally threaten score validity — using results as if they were equivalent to standardized administration without extensive qualification violates both ethical and psychometric standards.",
+      distractor: "Cultural fairness concerns apply across all assessment types — cognitive, achievement, personality, and neuropsychological — wherever normative comparisons or standardized administration conditions are at issue.",
+    },
+  },
+
+  // Assessment in telepsychology context
+  {
+    id: "tpl-e-08",
+    domain: "ethics",
+    vars: () => {
+      const issue = pick([
+        { concern: "the client is completing the testing from a location outside the psychologist's licensed jurisdiction", implication: "potential jurisdictional and licensure issues that must be addressed before proceeding" },
+        { concern: "the testing environment at the client's home cannot be controlled or standardized", implication: "compromised standardization that may affect the validity of cognitive test scores" },
+        { concern: "the psychologist cannot verify who is actually completing the assessment", implication: "identity verification and third-party assistance concerns that undermine the validity of self-report and performance data" },
+      ]);
+      return issue;
+    },
+    stem: (v) => `A psychologist is conducting a remote psychological assessment via telehealth and discovers that ${v.concern}. The primary concern this raises is:`,
+    options: (v) => [
+      `${v.implication} — telehealth assessment introduces unique validity and ethical considerations that must be explicitly addressed rather than assumed to be equivalent to in-person testing`,
+      "Telehealth assessment is always equivalent to in-person assessment and requires no special considerations",
+      "Remote assessment is prohibited under all circumstances by ethical codes",
+      "Only insurance reimbursement is affected by remote assessment — clinical and ethical validity issues are identical to in-person testing",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Telehealth assessment is permissible but introduces distinct validity threats (uncontrolled environment, identity verification, jurisdictional issues) that require explicit attention — professional guidelines emphasize that remote assessment is not automatically equivalent to in-person testing.",
+      distractor: "Blanket prohibition of telehealth assessment overreaches beyond what current professional guidelines state; the issue is appropriate management of the unique challenges, not prohibition.",
+    },
+  },
+
+  // Feedback to third parties — randomized recipient
+  {
+    id: "tpl-e-09",
+    domain: "ethics",
+    vars: () => {
+      const recipient = pick([
+        { who: "a school teacher who is implementing classroom accommodations", scope: "only information directly relevant to educational planning, consistent with the authorization provided" },
+        { who: "a referring physician requesting a summary", scope: "clinically relevant findings within the scope of the referral question and the client's authorization" },
+        { who: "an employer requesting fitness-for-duty results", scope: "the conclusions directly relevant to fitness for the specific role, not the full clinical profile" },
+      ]);
+      return recipient;
+    },
+    stem: (v) => `Following a psychological assessment, a client authorizes the psychologist to share results with ${v.who}. The psychologist should share:`,
+    options: (v) => [
+      `${v.scope} — sharing only what is relevant and authorized, rather than the full assessment record`,
+      "The complete assessment battery results, raw scores, and all clinical notes regardless of relevance",
+      "Nothing, since third-party disclosure is always prohibited regardless of authorization",
+      "Only a verbal summary without any written documentation in all third-party disclosure situations",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Client authorization for disclosure does not license unlimited information sharing — the release should be limited to what is relevant to the purpose of the disclosure and specifically authorized, applying a minimum necessary standard.",
+      distractor: "Complete disclosure of the entire record to any authorized third party violates the minimum necessary principle; relevance and scope of authorization both constrain what may be shared.",
+    },
+  },
+
+  // Assessment of older adults — capacity evaluation ethics
+  {
+    id: "tpl-e-10",
+    domain: "ethics",
+    vars: () => {
+      const capacity = pick([
+        { decision: "medical treatment refusal", concern: "decision-making capacity for healthcare decisions" },
+        { decision: "a major financial transaction", concern: "financial decision-making capacity and potential exploitation" },
+        { decision: "independent living", concern: "capacity to manage daily affairs safely without assistance" },
+        { decision: "testamentary capacity for a will", concern: "cognitive capacity at a specific point in time, often a retrospective question" },
+      ]);
+      return capacity;
+    },
+    stem: (v) => `A family requests an evaluation of an 81-year-old's ${v.concern} due to a recent diagnosis of mild neurocognitive disorder. What is the most important ethical consideration in conducting this evaluation?`,
+    options: () => [
+      "Capacity assessments must focus on the specific decision in question — capacity is domain-specific and a diagnosis of neurocognitive disorder alone does not establish incapacity for any particular decision",
+      "Any diagnosis of a neurocognitive disorder automatically renders a person legally incapacitated for all decisions",
+      "Cognitive screening alone is sufficient to determine capacity for any legal or medical decision",
+      "Family members who request the evaluation should be the primary recipients of all findings without client consent",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Capacity is decision- and time-specific — a person with mild cognitive impairment may have intact capacity for some decisions and impaired capacity for others, and the evaluation must assess the specific cognitive and functional demands of the particular decision at issue.",
+      distractor: "Diagnosis-based automatic incapacitation conflates a clinical diagnosis with a legal determination — incapacity is a legal and functional construct that requires decision-specific evaluation, not just a diagnostic label.",
+    },
+  },
+
+  // ─── CONSTRUCTION TEMPLATED (tpl-c-01 → tpl-c-10) ────────────────
+
+  // Test-retest interval effect on reliability estimate
+  {
+    id: "tpl-c-01",
+    domain: "construction",
+    vars: () => {
+      const interval = pick(["2 weeks", "1 month", "6 months", "18 months", "3 years"]);
+      const direction = ["2 weeks", "1 month"].includes(interval) ? "inflated" : "deflated";
+      const reason = direction === "inflated"
+        ? "practice effects and memory for previous responses artificially raise the correlation"
+        : "genuine trait change over time attenuates the correlation below the test's true reliability";
+      return { interval, direction, reason };
+    },
+    stem: (v) => `A test developer estimates test-retest reliability using a ${v.interval} interval between administrations. What is the primary concern about this estimate's accuracy?`,
+    options: (v) => [
+      `The estimate may be ${v.direction} relative to the test's true measurement consistency, because ${v.reason}`,
+      "Test-retest interval has no effect on the magnitude of the reliability coefficient",
+      "A longer interval always produces a higher reliability coefficient regardless of construct",
+      "Test-retest reliability should always be estimated with a 24-hour interval to maximize accuracy",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Interval length is a methodological moderator of test-retest reliability estimates — short intervals inflate estimates via practice and memory, while long intervals deflate them by conflating measurement error with genuine trait change.",
+      distractor: "Interval length directly affects the magnitude of test-retest coefficients — this is one of the reasons internal consistency (which uses a single administration) is often preferred for measuring reliability when temporal stability isn't the primary interest.",
+    },
+  },
+
+  // Sample size for norming — randomized context
+  {
+    id: "tpl-c-02",
+    domain: "construction",
+    vars: () => {
+      const n = pick([50, 120, 200, 1500, 3000]);
+      const adequacy = n >= 1000 ? "adequate for a well-stratified national normative sample" : "likely insufficient for a representative national normative sample";
+      return { n, adequacy };
+    },
+    stem: (v) => `A test developer collects normative data from ${v.n} participants. This sample size is:`,
+    options: (v) => [
+      `${v.adequacy} — normative sample size directly affects the precision and generalizability of derived scores`,
+      "Always sufficient if the participants were randomly selected from any source",
+      "Only important for personality tests, not cognitive measures",
+      "Irrelevant since all standardized tests use the same normative sample",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Normative sample size affects the stability of score percentile estimates; well-constructed national tests (WAIS, WISC, Vineland) typically use samples of 1,000–3,000+ participants stratified to census proportions to ensure score stability and representativeness.",
+      distractor: "Random selection does not substitute for adequate sample size — a small randomly selected sample still produces unstable normative estimates at the tails of the distribution where clinical decisions often fall.",
+    },
+  },
+
+  // Scale type (nominal, ordinal, interval, ratio) — randomized example
+  {
+    id: "tpl-c-03",
+    domain: "construction",
+    vars: () => {
+      const scale = pick([
+        { type: "ordinal", example: "a Likert-type rating where responses are 'never,' 'sometimes,' 'often,' and 'always'", key: "the intervals between categories cannot be assumed equal, limiting the mathematical operations that are strictly valid" },
+        { type: "interval", example: "a standard score with mean 100 and SD 15", key: "equal intervals exist but there is no true zero — ratios are meaningless (a score of 100 is not twice as intelligent as 50)" },
+        { type: "nominal", example: "diagnostic category labels (e.g., PTSD, MDD, GAD)", key: "the numbers represent categories only and cannot be arithmetically manipulated" },
+        { type: "ratio", example: "reaction time in milliseconds", key: "a true zero exists and ratios are meaningful (200ms is twice as fast as 400ms)" },
+      ]);
+      return scale;
+    },
+    stem: (v) => `A clinician uses ${v.example} in a psychological study. This represents a ${v.type} scale of measurement, which means:`,
+    options: (v) => [
+      `${v.key}`,
+      "Any scale used in psychology automatically constitutes interval-level measurement",
+      "The scale type has no bearing on which statistical analyses are appropriate",
+      "All psychological measurement scales share the same mathematical properties",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Level of measurement determines which statistical operations are valid — treating ordinal data as interval, for example, assumes equal intervals that may not exist, potentially producing misleading results that are routinely critiqued in the psychometric literature.",
+      distractor: "Not all psychological scales achieve interval-level measurement; the assumption that they do is a common and controversial methodological issue, particularly for Likert scales used in personality and attitude research.",
+    },
+  },
+
+  // Cut score methodology — randomized method
+  {
+    id: "tpl-c-04",
+    domain: "construction",
+    vars: () => {
+      const method = pick([
+        { name: "Angoff method", desc: "having subject-matter experts estimate the probability that a minimally competent examinee answers each item correctly, then summing to derive a cut score", use: "licensing and certification exams" },
+        { name: "contrasting groups method", desc: "identifying the score that best separates known groups (e.g., diagnosed vs. non-diagnosed), typically at the score where group distributions intersect", use: "clinical diagnostic cutoffs" },
+        { name: "Bookmark method", desc: "ordering items by difficulty and having panelists place a 'bookmark' where performance transitions from unacceptable to acceptable", use: "educational achievement standards" },
+      ]);
+      return method;
+    },
+    stem: (v) => `The ${v.name} establishes a cutoff score by ${v.desc}. This approach is most commonly used in ${v.use}. The primary advantage of using a formal cut score method rather than clinical judgment alone is:`,
+    options: () => [
+      "Formal cut score methods are systematic, documented, and defensible — they reduce arbitrary decision-making by grounding the threshold in data and expert judgment rather than individual clinician discretion",
+      "Formal cut score methods always produce higher accuracy than clinical judgment",
+      "They eliminate the need for any validity or reliability data",
+      "They guarantee that sensitivity and specificity will both equal 1.0",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Systematic cut score methods are valued for their transparency and defensibility — particularly in high-stakes contexts (licensing, diagnosis) where the rationale for a threshold must withstand professional and legal scrutiny.",
+      distractor: "No method guarantees sensitivity = specificity = 1.0, as there is always a sensitivity/specificity tradeoff at any finite cut score when the criterion distributions overlap.",
+    },
+  },
+
+  // Test blueprinting — randomized domain
+  {
+    id: "tpl-c-05",
+    domain: "construction",
+    vars: () => {
+      const construct = pick(["depression", "executive function", "anxiety", "social cognition", "occupational burnout"]);
+      const gap = pick([
+        "no items assessing somatic symptoms, focusing exclusively on cognitive and mood aspects",
+        "all items reflecting only one dimension of the construct",
+        "items drawn entirely from a single time period of the client's experience",
+      ]);
+      return { construct, gap };
+    },
+    stem: (v) => `A test developer creates a new ${v.construct} measure but the test blueprint shows ${v.gap}. This limitation is most directly a threat to:`,
+    options: () => [
+      "Content validity — the item pool does not adequately represent all major facets of the construct as defined by theory and expert consensus",
+      "Test-retest reliability",
+      "The test's normative sample representativeness",
+      "Inter-rater reliability between scorers",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Content validity concerns whether the items systematically sample all relevant aspects of the target construct — gaps in domain coverage mean the test measures only part of what it claims to measure, regardless of how reliable or otherwise well-constructed it is.",
+      distractor: "Content validity is a distinct validity type from reliability; a test can be highly reliable (consistent scores) while systematically failing to cover important facets of the construct it claims to measure.",
+    },
+  },
+
+  // Coefficient of determination / variance explained
+  {
+    id: "tpl-c-06",
+    domain: "construction",
+    vars: () => {
+      const r = pick([0.70, 0.60, 0.80, 0.50, 0.90]);
+      const r2 = Math.round(r * r * 100);
+      const unexplained = 100 - r2;
+      return { r, r2, unexplained };
+    },
+    stem: (v) => `A validity study reports a correlation of ${v.r.toFixed(2)} between a selection test and job performance. What percentage of variance in job performance is explained by the test?`,
+    options: (v) => [
+      `${v.r2}% (r² = ${(v.r * v.r).toFixed(2)}), leaving ${v.unexplained}% of variance unaccounted for`,
+      `${Math.round(v.r * 100)}%, since a correlation directly expresses percentage of explained variance`,
+      "100%, since any significant correlation means the predictor explains all criterion variance",
+      "The correlation coefficient cannot be used to estimate explained variance",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "The coefficient of determination (r²) is the proportion of variance in the criterion explained by the predictor — the correlation itself is not the percentage; squaring it is required, a distinction the EPPP tests directly.",
+      distractor: "Treating the correlation coefficient itself as the percentage of explained variance is one of the most common statistical misinterpretations — r = .70 means r² = .49, not 70% of variance explained.",
+    },
+  },
+
+  // Parallel forms reliability — randomized scenario
+  {
+    id: "tpl-c-07",
+    domain: "construction",
+    vars: () => {
+      const test = pick(["a cognitive ability test used in employee selection", "a neuropsychological memory battery with multiple equivalent forms", "an academic achievement test battery", "a structured clinical interview with parallel versions"]);
+      return { test };
+    },
+    stem: (v) => `Parallel forms reliability is particularly important for ${v.test} because:`,
+    options: () => [
+      "When multiple equivalent forms must be used interchangeably (e.g., pre/post, repeat evaluations), high parallel forms reliability ensures that score differences reflect true change rather than differences between forms",
+      "Parallel forms reliability is identical to test-retest reliability and serves the same purpose",
+      "It eliminates the need to establish any other type of reliability",
+      "Parallel forms are only necessary when a test exceeds 200 items",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "The practical stakes of parallel forms reliability are highest when forms are actually used interchangeably — if forms differ systematically in difficulty or construct coverage, score differences between administrations conflate form differences with true change.",
+      distractor: "Parallel forms reliability and test-retest reliability address different sources of variance — parallel forms reliability controls for form-to-form variation, while test-retest estimates stability over time using the same form.",
+    },
+  },
+
+  // Response format effect on reliability — randomized format
+  {
+    id: "tpl-c-08",
+    domain: "construction",
+    vars: () => {
+      const format = pick([
+        { type: "dichotomous (yes/no)", effect: "lower reliability due to reduced score variance compared to multi-point formats" },
+        { type: "5-point Likert", effect: "generally higher reliability than dichotomous formats, with diminishing returns beyond 7 points" },
+        { type: "visual analogue scale (0–100)", effect: "can maximize response variance but introduces scale-anchoring and interpretation variability" },
+        { type: "forced-choice", effect: "reduces acquiescence bias but complicates reliability estimation since responses are ipsative" },
+      ]);
+      return format;
+    },
+    stem: (v) => `A test developer is choosing between ${v.type} response options for a new self-report measure. A key psychometric consideration is that this format tends to produce ${v.effect}. This matters because:`,
+    options: () => [
+      "Response format affects observed score variance, which in turn directly influences reliability estimates and the precision of measurement",
+      "Response format only affects face validity and has no bearing on psychometric properties",
+      "All response formats produce equivalent reliability as long as the items are well-written",
+      "Response format is only a concern for personality measures, not symptom rating scales",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Reliability is a function of true score variance relative to total variance; formats that artificially restrict variance (e.g., dichotomous) can suppress reliability, while formats that maximize meaningful response spread can improve it — this is a key test construction decision.",
+      distractor: "Response format substantively affects psychometric properties, not just appearance — scale format decisions are among the most consequential choices in the item writing and test design phase.",
+    },
+  },
+
+  // Item difficulty and test targeting — randomized scenario
+  {
+    id: "tpl-c-09",
+    domain: "construction",
+    vars: () => {
+      const target = pick([
+        { pop: "a highly trained professional licensure exam", ideal_p: "0.50–0.70 (moderately difficult) to maximize discrimination among high-ability candidates" },
+        { pop: "a cognitive screening tool for general clinical use", ideal_p: "0.40–0.70 (moderate difficulty) to spread scores and detect impairment" },
+        { pop: "a mastery test to verify basic safety knowledge", ideal_p: "0.80–0.95 (easier items) since the goal is confirming mastery, not differentiating ability levels" },
+      ]);
+      return target;
+    },
+    stem: (v) => `When developing items for ${v.pop}, the target item difficulty (p-value) range is approximately ${v.ideal_p}. Why does optimal item difficulty vary by test purpose?`,
+    options: () => [
+      "Item difficulty should be calibrated to the target examinee population and the test's purpose — discrimination tests benefit from moderate difficulty to spread scores, while mastery tests appropriately use easier items that nearly all competent candidates can pass",
+      "The optimal p-value is always 0.50 for every type of psychological test",
+      "Item difficulty only affects face validity, not the test's psychometric properties",
+      "Easier items always produce better reliability regardless of test purpose or population",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Item difficulty interacts with test purpose: for discrimination (maximum spread of scores among a heterogeneous population), moderately difficult items are optimal; for mastery testing, easier items are appropriate because the question is whether a minimum threshold has been met.",
+      distractor: "p = .50 maximizes item-level variance and is optimal for discrimination tests, but applying it universally ignores mastery tests, aptitude tests above a ceiling effect concern, and tests for low-ability populations where floor effects matter.",
+    },
+  },
+
+  // Generalizability theory — randomized facet
+  {
+    id: "tpl-c-10",
+    domain: "construction",
+    vars: () => {
+      const facet = pick([
+        { source: "raters", example: "multiple clinicians scoring the same interview", insight: "how much score variance is attributable to rater differences versus true differences between examinees" },
+        { source: "occasions", example: "testing at different times of day or on different days", insight: "how much variance is due to temporal fluctuation rather than stable trait differences" },
+        { source: "items", example: "different item sets sampled from the same domain", insight: "how well scores from any given item sample represent performance on the full domain" },
+      ]);
+      return facet;
+    },
+    stem: (v) => `A researcher applies Generalizability Theory (G-theory) to examine the variance attributable to ${v.source} (${v.example}). The key advantage of G-theory over classical test theory in this context is that it:`,
+    options: (v) => [
+      `Partitions total score variance into multiple sources simultaneously, revealing ${v.insight} — something CTT's single reliability coefficient cannot do`,
+      "Produces higher reliability estimates than CTT in all cases",
+      "Eliminates measurement error entirely through variance decomposition",
+      "Is only applicable to ability tests, not personality or behavioral measures",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "G-theory's defining advantage is the simultaneous estimation of multiple sources of variance (facets) within one framework, allowing researchers to identify which source of error most affects scores and design studies or interventions accordingly.",
+      distractor: "G-theory does not eliminate error or guarantee higher coefficients — it decomposes the sources of variance so that each can be understood and, ideally, controlled, but measurement error remains a feature of any finite assessment.",
+    },
+  },
+
+  // ─── CASE TEMPLATED (tpl-ca-01 → tpl-ca-10) ──────────────────────
+
+  // Referral question → instrument match
+  {
+    id: "tpl-ca-01",
+    domain: "case",
+    vars: () => {
+      const ref = pick([
+        { question: "ruling out dementia versus depression-related cognitive impairment in a 74-year-old", best: "a comprehensive neuropsychological battery with memory, executive function, and mood measures, plus collateral history" },
+        { question: "determining eligibility for gifted program placement in a 9-year-old", best: "a full cognitive ability battery with age-appropriate norms (e.g., WISC-5) plus review of academic records" },
+        { question: "characterizing personality structure in an adult seeking therapy for relational difficulties", best: "a multimethod battery including self-report (e.g., MMPI-2/PAI) and clinical interview, not projective alone" },
+        { question: "determining fitness for duty after a police officer experienced a traumatic incident", best: "a structured clinical interview, symptom validity testing, personality inventory with validity scales, and functional capacity evaluation" },
+      ]);
+      return ref;
+    },
+    stem: (v) => `A psychologist receives a referral with the question: "${v.question}." What assessment approach is most directly appropriate for this referral question?`,
+    options: (v) => [
+      `${v.best}`,
+      "Administer the MMPI-2 exclusively, since it captures the broadest range of psychological functioning",
+      "A brief global screening measure only, since detailed assessment is rarely indicated",
+      "Defer entirely to the referral source's preferred instrument regardless of psychometric suitability",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Assessment should be hypothesis-driven and tailored to the specific referral question — instrument selection follows from what information is actually needed to address the question, not from a one-size-fits-all protocol.",
+      distractor: "No single instrument, including the MMPI-2, adequately addresses all possible referral questions; broad-band personality inventories have real limitations for cognitive questions, neurological differentiation, or functional capacity determinations.",
+    },
+  },
+
+  // Score report interpretation — randomized profile
+  {
+    id: "tpl-ca-02",
+    domain: "case",
+    vars: () => {
+      const profile = pick([
+        { finding: "a significant and statistically unusual Processing Speed Index weakness (25th percentile) despite average reasoning indices (60th–75th percentile)", implication: "the Processing Speed weakness may not reflect global ability and warrants specific academic and functional follow-up, particularly around timed tasks" },
+        { finding: "all WAIS-5 indices within one standard deviation of the mean with no significant discrepancies", implication: "intellectual functioning is consistent and average across measured domains, and no cognitive basis for academic or occupational difficulty is identified at this level" },
+        { finding: "a Working Memory Index significantly below all other indices (12th vs. 50th–75th percentile)", implication: "isolated working memory difficulty may affect learning efficiency, organization, and multistep task completion despite intact reasoning ability" },
+      ]);
+      return profile;
+    },
+    stem: (v) => `A cognitive evaluation reveals ${v.finding}. The most accurate interpretive conclusion for the report is that:`,
+    options: (v) => [
+      `${v.implication}`,
+      "The evaluation is invalid and should be repeated since any variability between indices is abnormal",
+      "The Full Scale IQ is the only clinically meaningful score and index-level variability should never be reported",
+      "All index scores are equivalent in clinical meaning regardless of the specific pattern",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Profile interpretation requires index-level analysis — the pattern of strengths and weaknesses conveys clinically meaningful information about the nature of cognitive functioning that a single composite score obscures.",
+      distractor: "Some variability between indices is statistically normal in the general population; the clinical question is whether the variability is statistically unusual (beyond what chance produces) and functionally meaningful given the referral context.",
+    },
+  },
+
+  // Treatment planning from assessment — randomized condition
+  {
+    id: "tpl-ca-03",
+    domain: "case",
+    vars: () => {
+      const finding = pick([
+        { profile: "ADHD evaluation revealing primarily inattentive presentation with intact hyperactivity/impulsivity and intact working memory but slow processing speed", recommendation: "accommodations targeting processing speed (extended time), organizational supports, and strategies for sustained attention rather than primarily behavioral management of hyperactivity" },
+        { profile: "dyslexia evaluation revealing phonological processing deficits with intact comprehension when material is read aloud", recommendation: "structured literacy intervention (phonics-based), audio-format accommodations, and text-to-speech supports rather than comprehension-focused tutoring" },
+        { profile: "anxiety evaluation revealing high trait anxiety with specific social evaluation fears and intact general functioning", recommendation: "Cognitive-Behavioral Therapy targeting social anxiety, possible exposure hierarchy, and school/work accommodations for performance situations" },
+      ]);
+      return finding;
+    },
+    stem: (v) => `An assessment reveals a ${v.profile}. Which recommendation most directly follows from this specific profile?`,
+    options: (v) => [
+      `${v.recommendation}`,
+      "Intensive pharmacological intervention as the sole treatment strategy",
+      "Residential treatment, since community-based approaches are insufficient for any profile with identified deficits",
+      "No intervention is needed until the profile deteriorates further",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Assessment recommendations should be directly tethered to the specific profile of strengths and weaknesses identified — matching the intervention to the identified deficit pattern (not a generic protocol) is what distinguishes assessment-driven treatment planning from generic service provision.",
+      distractor: "Pharmacological intervention alone is never indicated as the sole strategy from psychological assessment findings; intervention matching requires identifying the specific mechanism of the difficulty.",
+    },
+  },
+
+  // Cross-cultural case — randomized cultural factor
+  {
+    id: "tpl-ca-04",
+    domain: "case",
+    vars: () => {
+      const factor = pick([
+        { context: "a Southeast Asian adolescent whose family minimizes psychological symptoms in favor of somatic descriptions", consideration: "somatization of psychological distress is culturally normative in many contexts and should not automatically be pathologized; assessment should include culturally sensitive interview approaches alongside standardized measures" },
+        { context: "an African American adult whose MMPI-2 shows scale elevations that may reflect culturally normative suspiciousness of systems rather than paranoid psychopathology", consideration: "test norms may not fully capture culturally based response patterns; clinical history and cultural context must supplement profile interpretation" },
+        { context: "a recent immigrant whose poor performance on verbal subtests may reflect language barriers rather than intellectual limitations", consideration: "nonverbal measures and language-reduced assessments provide more valid estimates of intellectual capacity than verbally loaded instruments in this case" },
+      ]);
+      return factor;
+    },
+    stem: (v) => `A clinician is evaluating ${v.context}. The most important cross-cultural assessment consideration is:`,
+    options: (v) => [
+      `${v.consideration}`,
+      "Cultural factors are irrelevant when using standardized, normed instruments",
+      "The same interpretive framework used with the normative sample always applies equally across all cultural groups",
+      "Cultural factors only affect projective tests, not standardized objective measures",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Competent multicultural assessment requires actively considering how cultural factors may affect test performance, symptom expression, and score interpretation — standardized instruments do not automatically produce culturally valid results across all groups.",
+      distractor: "Standardization does not eliminate cultural bias; many instruments were normed primarily on White, middle-class, English-speaking samples and may not produce equally valid interpretations for individuals from other backgrounds.",
+    },
+  },
+
+  // Functional impairment vs. diagnosis distinction
+  {
+    id: "tpl-ca-05",
+    domain: "case",
+    vars: () => {
+      const scenario = pick([
+        { person: "a client who meets full DSM-5 criteria for MDD but reports adequate occupational and social functioning", implication: "diagnosis and functional impairment do not always co-occur; treatment urgency and type should consider both dimensions" },
+        { person: "a client with significant daily impairment in social and occupational areas who does not meet full threshold criteria for any DSM diagnosis", implication: "functional impairment can exist independently of a categorical diagnosis; sub-threshold presentations may still warrant intervention" },
+        { person: "a client whose cognitive test scores fall in the average range but who reports significant occupational difficulties", implication: "test scores and real-world functioning do not always align; ecological validity concerns mean functional assessment must complement cognitive testing" },
+      ]);
+      return scenario;
+    },
+    stem: (v) => `A psychologist is evaluating ${v.person}. What does this scenario most importantly illustrate about psychological assessment?`,
+    options: (v) => [
+      `${v.implication}`,
+      "DSM diagnosis and functional impairment are always perfectly correlated and co-occur by definition",
+      "Functional assessment is unnecessary if formal psychometric testing is conducted",
+      "Any person who functions adequately in daily life cannot have a mental health diagnosis",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Diagnosis and functional impairment are related but distinct dimensions — comprehensive assessment addresses both the presence of diagnostic criteria and the degree of real-world functional impact, since intervention needs and prognosis differ across the combinations.",
+      distractor: "The assumption that diagnosis and impairment always co-occur is contradicted by clinical reality and research — many people meet diagnostic thresholds while functioning well, and many who don't meet thresholds experience substantial functional limitations.",
+    },
+  },
+
+  // Diagnostic overshadowing — randomized condition pairing
+  {
+    id: "tpl-ca-06",
+    domain: "case",
+    vars: () => {
+      const pair = pick([
+        { primary: "intellectual disability", secondary: "depression", problem: "attributing depressive symptoms entirely to the intellectual disability rather than recognizing a comorbid mood disorder" },
+        { primary: "autism spectrum disorder", secondary: "ADHD", problem: "attributing all inattention and hyperactivity to ASD without separately assessing ADHD, which is now recognized as a valid comorbid diagnosis" },
+        { primary: "chronic pain disorder", secondary: "major depressive disorder", problem: "attributing low mood and diminished activity exclusively to pain without assessing for a co-occurring depressive disorder" },
+      ]);
+      return pair;
+    },
+    stem: (v) => `A clinician evaluating a client with a known diagnosis of ${v.primary} fails to assess for ${v.secondary}, ${v.problem}. This error is known as:`,
+    options: () => [
+      "Diagnostic overshadowing — when a primary or more salient diagnosis leads the clinician to attribute all symptoms to that condition, overlooking the possibility of comorbid diagnoses",
+      "Confirmation bias in item selection",
+      "Base rate neglect in prevalence estimation",
+      "Referral bias from the referring source",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Diagnostic overshadowing is a well-documented clinical error pattern where a prominent diagnosis causes other conditions to be missed — thorough assessment considers comorbidities rather than attributing all symptoms to the most visible diagnosis.",
+      distractor: "Confirmation bias and base rate neglect are related cognitive error types but describe different mechanisms — overshadowing specifically involves a salient existing diagnosis anchoring all interpretation, not general confirmatory reasoning.",
+    },
+  },
+
+  // Serial assessment / tracking change over time
+  {
+    id: "tpl-ca-07",
+    domain: "case",
+    vars: () => {
+      const scenario = pick([
+        { context: "monitoring cognitive change in a client on chemotherapy", interval: "every 3 months", concern: "practice effects from repeated administration may mask genuine improvement or obscure true decline" },
+        { context: "tracking treatment response in a client with OCD using the Y-BOCS", interval: "every 4 weeks", concern: "reliable change indices (RCI) should be used to determine whether observed change exceeds measurement error before concluding clinical improvement" },
+        { context: "monitoring depression severity with the PHQ-9 in a primary care patient", interval: "monthly", concern: "regression to the mean may cause apparent improvement on retesting independent of treatment effects" },
+      ]);
+      return scenario;
+    },
+    stem: (v) => `A psychologist is ${v.context}, administering the same measure ${v.interval}. The primary psychometric consideration in interpreting score changes is:`,
+    options: (v) => [
+      `${v.concern} — apparent score change must be evaluated against the test's measurement error and statistical properties before being attributed to genuine treatment response`,
+      "Any numerical score change between assessments represents clinically significant change",
+      "The same test should never be readministered because all scores are distorted by practice effects",
+      "Measurement error is negligible in standardized tests and can always be ignored when tracking change",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Serial assessment requires evaluating observed change against the test's SEM and RCI to determine whether a score difference is larger than what chance and measurement error alone would produce — this is a foundational skill in monitoring-based assessment.",
+      distractor: "Any numerical change conflates measurement error with genuine change — the SEM and reliability coefficient determine the minimum change threshold required before a difference is treated as meaningful.",
+    },
+  },
+
+  // Assessment communication — report audience
+  {
+    id: "tpl-ca-08",
+    domain: "case",
+    vars: () => {
+      const audience = pick([
+        { recipient: "a school IEP team including teachers and parents", style: "use accessible, jargon-free language with concrete functional implications and specific accommodation recommendations" },
+        { recipient: "a forensic court proceeding", style: "use precise, defensible language with explicit data citations, acknowledge limitations, and avoid clinical inference beyond what the data support" },
+        { recipient: "the assessed client themselves during feedback", style: "translate scores into meaningful, strength-based terms the client can understand and use, checking comprehension throughout" },
+        { recipient: "a referring psychiatrist", style: "include diagnostic impressions, psychometric data, and specific treatment-planning recommendations using appropriate clinical terminology" },
+      ]);
+      return audience;
+    },
+    stem: (v) => `A psychologist is presenting assessment findings to ${v.recipient}. What is the most important principle for how this communication should be tailored?`,
+    options: (v) => [
+      `${v.style} — effective report communication requires adapting technical content to the recipient's background, role, and decision-making needs`,
+      "All assessment reports should use identical technical language regardless of the intended audience",
+      "Psychometric data should be omitted from any report shared with non-psychologists",
+      "Communicating directly with non-professional audiences violates ethical standards in all cases",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Tailoring communication to the audience is a core professional competence — reports that fail to match the recipient's background and decision-making context reduce the practical utility of the assessment regardless of how technically sound the data collection was.",
+      distractor: "Omitting psychometric data from non-professional reports goes too far in the opposite direction; a balance of accessible language with enough supporting evidence for the conclusions is the appropriate standard.",
+    },
+  },
+
+  // Malingering vs. genuine impairment differentiation
+  {
+    id: "tpl-ca-09",
+    domain: "case",
+    vars: () => {
+      const pattern = pick([
+        { clue: "performance below chance on a forced-choice memory test (e.g., <50% correct on a two-alternative forced-choice task)", interpretation: "below-chance responding is the strongest indicator of intentional underperformance, since even random responding would produce ~50% accuracy" },
+        { clue: "inconsistency between severely impaired neuropsychological test performance and intact functional behavior observed by staff", interpretation: "the gap between formal test performance and observed daily functioning is a key signal of possible invalid performance requiring further validity testing" },
+        { clue: "marked variability in performance across equivalent tasks with no neurological explanation", interpretation: "neurologically based impairment typically produces consistent deficit patterns, while performance variability across equivalent tasks is more consistent with effort variation" },
+      ]);
+      return pattern;
+    },
+    stem: (v) => `During a neuropsychological evaluation, a psychologist observes ${v.clue}. The most accurate clinical interpretation is:`,
+    options: (v) => [
+      `${v.interpretation} — performance validity should be formally evaluated using embedded and standalone validity measures`,
+      "This pattern definitively confirms malingering and should be stated as such in the report",
+      "The finding is psychologically impossible and the test must have been administered incorrectly",
+      "This pattern is expected in all genuinely impaired patients and should not raise validity concerns",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Performance validity indicators raise hypotheses about effort that must be pursued with formal validity testing — the finding warrants investigation, but a definitive conclusion of malingering requires ruling out genuine conditions that can produce unusual response patterns.",
+      distractor: "Using 'malingering' in a report requires a high standard of evidence and explicit ruling out of alternative explanations; PVT failures alone establish invalid performance, not necessarily intentional feigning.",
+    },
+  },
+
+  // Contraindication for specific instruments — randomized mismatch
+  {
+    id: "tpl-ca-10",
+    domain: "case",
+    vars: () => {
+      const mismatch = pick([
+        { instrument: "MMPI-2 (6th-grade reading level required)", client: "a client whose reading ability is assessed at 3rd-grade level", problem: "the client cannot read the items independently, making self-report results uninterpretable without modification" },
+        { instrument: "WAIS-5 (normed on ages 16–90)", client: "an 8-year-old", problem: "the norms are not designed for this age group; the WISC-5 is the appropriate instrument" },
+        { instrument: "Beck Depression Inventory (designed for adults)", client: "a 7-year-old", problem: "the measure is not validated for children this age; age-appropriate measures such as the CDI-2 should be used" },
+        { instrument: "a cognitive battery normed on neurologically intact adults", client: "a client with severe bilateral hearing loss", problem: "standard administration assumes intact auditory input; modifications or hearing-appropriate instruments are necessary" },
+      ]);
+      return mismatch;
+    },
+    stem: (v) => `A psychologist selects the ${v.instrument} for ${v.client}. The primary assessment problem with this selection is:`,
+    options: (v) => [
+      `${v.problem} — selecting instruments for which the client is outside the validated administration parameters threatens the validity of results and the ethics of reporting scores as if normative comparisons were appropriate`,
+      "Any instrument can be used with any client if the clinician has sufficient experience with the measure",
+      "The norms automatically adjust for any client characteristic not reflected in the standardization sample",
+      "There is no concern since all standardized tests were designed for universal use",
+    ],
+    correct: () => 0,
+    why: {
+      correct: "Instrument selection requires matching the test's validated parameters (age range, reading level, normative sample characteristics, sensory requirements) to the client's actual characteristics — mismatches produce uninterpretable results even with technically flawless administration.",
+      distractor: "Clinical experience does not override normative validation constraints — an experienced clinician using an age-inappropriate or functionally mismatched instrument still produces results that cannot be validly interpreted against the existing normative framework.",
     },
   },
 ];
